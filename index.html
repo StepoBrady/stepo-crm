@@ -590,6 +590,135 @@ main { padding: 20px 24px 40px; max-width: 1600px; }
   .stage-bar-val { width: 86px; font-size: 11px; }
   .attr-field select { min-width: 0; }
 }
+
+/* Links on the Overview KPI and Pipeline metric into the Forecast tab. */
+a.kpi-link { display: block; color: inherit; text-decoration: none; }
+a.kpi-link:hover { border-color: var(--accent-text); }
+a.metric-link { color: inherit; text-decoration: none; }
+a.metric-link:hover .metric-label { color: var(--accent-text); }
+
+/* ── Forecast tab ────────────────────────────────────────────────────── */
+.fc-intro { margin: 4px 0 6px; max-width: 760px; font-size: 13px; }
+.fc-legend { margin-bottom: 16px; }
+.fc-legend summary { cursor: pointer; color: var(--accent-text); font-size: 12px; font-weight: 600; width: max-content; }
+.fc-legend-body { max-width: 760px; font-size: 13px; color: var(--ink-dim); }
+.fc-legend-body p { margin: 6px 0; }
+.fc-kpis { margin-bottom: 18px; }
+.fc-hint { margin: -4px 0 18px; }
+.fc-sub { font-size: 15px; }
+.fc-sub-note { margin: 0 0 8px; }
+.fc-when { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.fc-when-card { padding: 10px 14px; }
+.fc-when-card .kpi-value { font-size: 18px; }
+.fc-when-card.past { border-color: var(--danger); }
+.fc-when-card.past .kpi-label { color: var(--danger); }
+.fc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.fc-controls .board-search { flex: 1 1 240px; max-width: 380px; }
+.fc-controls select.fc-sort { width: auto; flex: 0 0 auto; }
+.fc-n { margin-left: 6px; opacity: .65; font-size: 12px; }
+
+.fc-band { margin-bottom: 20px; }
+.fc-band-head {
+  width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+  padding: 4px 2px 8px; border: 0; background: none; color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.fc-band-name { font-weight: 700; font-size: 16px; }
+.fc-band-range { color: var(--ink-dim); font-size: 12px; }
+.fc-band-sum { margin-left: auto; color: var(--ink-dim); font-size: 13px; }
+.fc-band-sum strong { color: var(--ink); }
+.fc-caret { display: inline-grid; color: var(--ink-dim); transition: transform .15s ease; }
+.fc-caret.open { transform: rotate(90deg); }
+.fc-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.fc-dot.commit { background: var(--accent-text); }
+.fc-dot.likely { background: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent-text); }
+.fc-dot.possible { background: var(--warn); }
+.fc-dot.longshot { background: var(--ink-dim); opacity: .45; }
+
+.fc-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.fc-empty-band { padding: 14px 16px; color: var(--ink-dim); font-size: 13px; }
+.fc-head { display: none; }
+
+/* Stacked rows (phones and narrower desktop windows). */
+.fc-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "main pct" "meta weighted";
+  gap: 6px 12px; align-items: center;
+  padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.fc-row:last-child { border-bottom: 0; }
+.fc-row:hover { background: var(--surface-2); }
+.fc-main { grid-area: main; min-width: 0; }
+.fc-pct { grid-area: pct; justify-self: end; }
+.fc-weighted { grid-area: weighted; justify-self: end; text-align: right; }
+.fc-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; font-size: 12.5px; }
+.fc-name { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.fc-open {
+  flex: 0 1 auto; min-width: 0; max-width: 100%; border: 0; background: none; padding: 0;
+  font: inherit; font-weight: 600; font-size: 14.5px; color: var(--ink); cursor: pointer; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fc-open:hover { text-decoration: underline; }
+.fc-acct { flex: 0 100 auto; min-width: 0; color: var(--ink-dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-person { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.fc-next { font-size: 12px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.fc-next.over { color: var(--danger); }
+select.fc-pct-select {
+  width: auto; min-width: 96px; padding: 5px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; cursor: pointer; background: var(--bg);
+}
+select.fc-pct-select.auto { font-weight: 500; color: var(--ink-dim); border-style: dashed; }
+.fc-val { color: var(--ink-dim); white-space: nowrap; }
+.fc-val.none { font-style: italic; }
+.fc-weighted { font-weight: 700; font-size: 15px; white-space: nowrap; line-height: 1.2; }
+.fc-weighted .fc-lbl { display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-dim); }
+.fc-weighted.none { color: var(--ink-dim); font-weight: 500; }
+.fc-touch { color: var(--ink-dim); white-space: nowrap; }
+.fc-touch.cold { color: var(--warn); }
+.chip.fc-date.unset { background: transparent; border: 1px dashed var(--line); color: var(--ink-dim); }
+.chip.fc-pilot { background: color-mix(in srgb, var(--accent) 35%, var(--surface-2)); color: var(--ink); }
+@keyframes fc-flash { from { background: color-mix(in srgb, var(--accent) 65%, transparent); } to { background: transparent; } }
+.fc-row.flash { animation: fc-flash 1.8s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-row.flash { animation: none; outline: 2px solid var(--accent-text); outline-offset: -2px; }
+}
+.fc-foot { margin-top: 8px; }
+
+/* Wide screens: one aligned table with a sticky, sortable header. */
+@media (min-width: 1200px) {
+  .fc-head, .fc-row {
+    grid-template-columns: minmax(0, 1fr) 132px 112px 84px 92px 124px 84px;
+    grid-template-areas: none; column-gap: 14px;
+  }
+  .fc-head {
+    display: grid; position: sticky; top: 57px; z-index: 5; align-items: center;
+    padding: 8px 15px; margin-bottom: 10px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .fc-h { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink-dim); text-align: left; white-space: nowrap; }
+  button.fc-h { cursor: pointer; }
+  button.fc-h:hover, button.fc-h.on { color: var(--ink); }
+  .fc-h.num { text-align: right; }
+  .fc-meta { display: contents; }
+  .fc-main     { grid-area: 1 / 1; }
+  .fc-stage    { grid-area: 1 / 2; min-width: 0; }
+  .fc-pct      { grid-area: 1 / 3; justify-self: stretch; }
+  .fc-val      { grid-area: 1 / 4; text-align: right; font-size: 13px; }
+  .fc-weighted { grid-area: 1 / 5; justify-self: stretch; }
+  .fc-close    { grid-area: 1 / 6; }
+  .fc-touch    { grid-area: 1 / 7; text-align: right; font-size: 12.5px; }
+  .fc-lbl { display: none !important; }
+  select.fc-pct-select { width: 100%; min-width: 0; }
+}
+
+@media (max-width: 899px) {
+  select.fc-pct-select { font-size: 16px; padding: 6px 10px; } /* 16px: iOS won't zoom on tap */
+  /* "When it lands" swipes sideways so the deal list stays near the top. */
+  .fc-when { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 0 -14px 22px; padding: 0 14px 2px; }
+  .fc-when::-webkit-scrollbar { display: none; }
+  .fc-when-card { flex: 0 0 138px; }
+  .fc-band-sum { margin-left: 0; width: 100%; padding-left: 28px; }
+  .fc-controls .board-search { max-width: none; flex-basis: 100%; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -848,10 +977,35 @@ function stageById(id) {
   return STAGES.find(s => s.id === id);
 }
 
-function effectiveProbability(deal) {
-  if (typeof deal.probability === 'number') return deal.probability;
-  const stage = stageById(deal.stage);
+/* The stage definition for a deal on whichever board it sits on. Pilot and
+   customer deals use their own stage lists and back-burner deals have none.
+   Pipeline and Pilot both have a 'negotiation' stage with different odds, so
+   the track has to decide which list to look in. */
+function stageDefOf(deal) {
+  const track = deal.track || 'pipeline';
+  if (track === 'pilot') return pilotStageById(deal.stage) || null;
+  if (track === 'customer') return customerStageById(deal.stage) || null;
+  if (track === 'backburner') return null;
+  return stageById(deal.stage) || null;
+}
+
+/* A close probability someone set by hand (0–1), or null when the deal is on
+   "Auto" and uses its stage default. */
+function customProbability(deal) {
+  const p = deal.probability;
+  if (p === null || p === undefined || p === '') return null;
+  const n = Number(p);
+  return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : null;
+}
+
+function stageProbability(deal) {
+  const stage = stageDefOf(deal);
   return stage ? stage.probability : 0;
+}
+
+function effectiveProbability(deal) {
+  const custom = customProbability(deal);
+  return custom !== null ? custom : stageProbability(deal);
 }
 
 function isOpen(deal) {
@@ -1095,6 +1249,7 @@ const ICON_PATHS = {
   learnings: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
   playbook: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   shawmut: '<path d="M12 3 4 7v10l8 4 8-4V7z"/>',
+  forecast: '<path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -1484,9 +1639,13 @@ function openDealDrawer(ctx, dealId) {
   const value = el('input', { type: 'number', value: String(deal.value) });
   const stage = el('select', {}, stageOptions.map(s =>
     el('option', { value: s.id, text: s.label, ...(s.id === deal.stage ? { selected: 'selected' } : {}) })));
+  // Close %: blank = Auto (the stage default, shown as the placeholder).
+  const handPct = customProbability(deal);
+  const hasOdds = currentTrack === 'pipeline' || currentTrack === 'pilot';
   const probability = el('input', {
-    type: 'number', min: '0', max: '100', placeholder: 'Stage default',
-    value: deal.probability === null ? '' : String(Math.round(deal.probability * 100)),
+    type: 'number', min: '0', max: '100',
+    placeholder: hasOdds ? `Auto (${Math.round(stageProbability(deal) * 100)}%)` : 'Stage default',
+    value: handPct === null ? '' : String(Math.round(handPct * 100)),
   });
   const closeDate = el('input', { type: 'date', value: deal.expectedCloseDate || '' });
 
@@ -1596,13 +1755,14 @@ function openDealDrawer(ctx, dealId) {
         : null,
     ]),
     el('div', { class: 'field-row' }, [
-      el('div', {}, [el('label', { text: 'Probability %' }), probability]),
+      el('div', {}, [el('label', { text: 'Close %' }), probability]),
       el('div', {}, [el('label', { text: 'Expected close' }), closeDate]),
     ]),
-    currentTrack === 'pipeline'
+    hasOdds
       ? el('div', {
           class: 'muted',
-          text: `Weighted now: ${Math.round(effectiveProbability(deal) * 100)}% of $${(deal.value || 0).toLocaleString('en-US')}`,
+          text: `Weighted now: ${Math.round(effectiveProbability(deal) * 100)}% of $${(Number(deal.value) || 0).toLocaleString('en-US')}`
+            + ` = $${Math.round((Number(deal.value) || 0) * effectiveProbability(deal)).toLocaleString('en-US')}`,
         })
       : null,
 
@@ -2776,8 +2936,8 @@ function renderPipeline(root, ctx) {
         el('div', { class: 'metric-label', text: 'Open pipeline' }),
         el('div', { class: 'metric-value', text: fmtMoney(openPipelineValue(deals)) }),
       ]),
-      el('div', {}, [
-        el('div', { class: 'metric-label', text: 'Weighted forecast' }),
+      el('a', { class: 'metric-link', href: '#/forecast/pipeline', title: 'Open the Forecast tab' }, [
+        el('div', { class: 'metric-label', text: 'Weighted forecast →' }),
         el('div', { class: 'metric-value', text: fmtMoney(weightedForecast(deals)) }),
       ]),
       el('div', {}, [
@@ -2890,6 +3050,455 @@ function renderCustomers(root, ctx) {
 }
 
 
+/* ===== js/views/forecast.js ===== */
+/* Forecast: every open deal on the Pipeline and Pilot boards, ranked by its
+   weighted value (deal value × chance of closing). The chance is the deal's
+   own close % when someone set it by hand, otherwise its stage default
+   ("Auto"). Deals group into four confidence bands. Close % and expected close
+   date are edited right in the list; anything else opens the deal. */
+
+const FORECAST_BANDS = [
+  { id: 'commit',   label: 'Very likely', range: '75% and up', min: 0.75 },
+  { id: 'likely',   label: 'Likely',      range: '50–74%',     min: 0.50 },
+  { id: 'possible', label: 'Possible',    range: '25–49%',     min: 0.25 },
+  { id: 'longshot', label: 'Long shot',   range: 'under 25%',  min: 0 },
+];
+const PCT_CHOICES = [5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95, 100];
+const FORECAST_SORTS = [
+  ['weighted', 'Weighted value'],
+  ['probability', 'Close %'],
+  ['value', 'Deal value'],
+  ['close', 'Expected close'],
+];
+const FORECAST_TRACKS = [['all', 'All'], ['pipeline', 'Pipeline'], ['pilot', 'Pilots']];
+const LONG_SHOT_FOLD = 12; // the Long shot band starts folded past this many deals
+
+// Module-level so the choices survive the full re-render that every store
+// change triggers (your own edits and teammates' alike).
+let forecastTrack = 'all';
+let forecastSort = 'weighted';
+let forecastQuery = '';
+let forecastSearchFocus = false;
+let forecastNoValueOnly = false;
+const forecastBandOpen = {};  // band id -> open/closed, once toggled
+let forecastFlashId = null;   // the deal just edited here, highlighted after the re-render
+
+function isForecastable(deal) {
+  const track = deal.track || 'pipeline';
+  if (track !== 'pipeline' && track !== 'pilot') return false;
+  const stage = stageDefOf(deal);
+  return !!stage && !stage.isClosed;
+}
+
+function dealValue(deal) { return Number(deal.value) || 0; }
+function weightedValue(deal) { return dealValue(deal) * effectiveProbability(deal); }
+function pctLabel(p) { return Math.round(p * 100) + '%'; }
+
+function forecastBandOf(deal) {
+  const p = effectiveProbability(deal);
+  return FORECAST_BANDS.find(b => p >= b.min - 1e-9) || FORECAST_BANDS[FORECAST_BANDS.length - 1];
+}
+
+/* Calendar quarters from date-only strings, never via a local Date (see dueBucket). */
+function quarterOf(dateStr) {
+  const [y, m] = dateStr.slice(0, 10).split('-').map(Number);
+  return { y, q: Math.floor((m - 1) / 3) + 1 };
+}
+function quarterName(today, ahead) {
+  let { y, q } = quarterOf(today);
+  q += ahead;
+  while (q > 4) { q -= 4; y += 1; }
+  return `Q${q} ${y}`;
+}
+/* Which "when it lands" bucket an expected close date falls in. */
+function closeBucket(dateStr, today) {
+  if (!dateStr) return 'none';
+  const ds = dateStr.slice(0, 10);
+  if (ds < today) return 'past';
+  const a = quarterOf(today), b = quarterOf(ds);
+  const ahead = (b.y - a.y) * 4 + (b.q - a.q);
+  return ahead <= 0 ? 'q0' : ahead === 1 ? 'q1' : ahead === 2 ? 'q2' : 'later';
+}
+
+function daysSince(dateStr, today) {
+  const [y1, m1, d1] = dateStr.slice(0, 10).split('-').map(Number);
+  const [y2, m2, d2] = today.split('-').map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+}
+
+/* "Mar 15" this year, "Mar 15, 2027" any other year. */
+function closeDateText(dateStr, today) {
+  const full = fmtDate(dateStr);
+  return dateStr.slice(0, 4) === today.slice(0, 4) ? full.replace(/, \d{4}$/, '') : full;
+}
+
+function forecastCompare(sortBy) {
+  return (a, b) => {
+    let r = 0;
+    if (sortBy === 'probability') r = effectiveProbability(b) - effectiveProbability(a);
+    else if (sortBy === 'value') r = dealValue(b) - dealValue(a);
+    else if (sortBy === 'close') {
+      const ca = (a.expectedCloseDate || '').slice(0, 10);
+      const cb = (b.expectedCloseDate || '').slice(0, 10);
+      r = ca === cb ? 0 : !ca ? 1 : !cb ? -1 : (ca < cb ? -1 : 1); // soonest first, undated last
+    }
+    return r || (weightedValue(b) - weightedValue(a)) || (dealValue(b) - dealValue(a))
+      || (a.name || '').localeCompare(b.name || '');
+  };
+}
+
+/* Close % picker: "Auto" follows the stage; any number is set by hand. */
+function closePctSelect(ctx, deal) {
+  const custom = customProbability(deal);
+  const customPct = custom === null ? null : Math.round(custom * 100);
+  const choices = PCT_CHOICES.slice();
+  if (customPct !== null && !choices.includes(customPct)) choices.push(customPct);
+  choices.sort((a, b) => a - b);
+  const stage = stageDefOf(deal);
+  const select = el('select', {
+    class: 'fc-pct-select' + (custom === null ? ' auto' : ''),
+    'aria-label': `Close % for ${deal.name || 'this deal'}`,
+    title: custom === null
+      ? `Auto: the ${stage ? stage.label : 'stage'} default. Pick a % to set your own.`
+      : 'Set by hand. Pick Auto to go back to the stage default.',
+  }, [
+    el('option', { value: '', text: `Auto · ${pctLabel(stageProbability(deal))}` }),
+    ...choices.map(c => el('option', { value: String(c), text: c + '%' })),
+  ]);
+  select.value = customPct === null ? '' : String(customPct);
+  select.addEventListener('change', () => {
+    forecastFlashId = deal.id;
+    ctx.store.update('deals', deal.id, {
+      probability: select.value === '' ? null : Number(select.value) / 100,
+    });
+  });
+  return select;
+}
+
+/* Expected close date chip: the native date input rides invisibly on top, like
+   the due-date chips on Today. Clearing the picker clears the date. */
+function closeDateChip(ctx, deal, today) {
+  const ds = deal.expectedCloseDate ? deal.expectedCloseDate.slice(0, 10) : '';
+  const input = el('input', {
+    type: 'date', class: 'chip-date-input',
+    'aria-label': `Expected close date for ${deal.name || 'this deal'}`,
+  });
+  input.value = ds;
+  input.addEventListener('click', () => {
+    try { input.showPicker(); } catch (_) { /* older browsers: focus alone opens it */ }
+  });
+  input.addEventListener('change', () => {
+    forecastFlashId = deal.id;
+    ctx.store.update('deals', deal.id, { expectedCloseDate: input.value || null });
+  });
+  const past = !!ds && ds < today;
+  return el('span', {
+    class: 'chip chip-date fc-date' + (!ds ? ' unset' : past ? ' overdue' : ''),
+    title: !ds ? 'Set an expected close date'
+      : past ? 'This close date has passed. Pick a new one.' : 'Change the expected close date',
+  }, [el('span', { text: ds ? closeDateText(ds, today) : 'Set date' }), input]);
+}
+
+function forecastRow(ctx, deal, { today, acctById, lastTouchByAcct }) {
+  const account = acctById.get(deal.accountId) || null;
+  const contact = deal.primaryContactId ? ctx.store.get('contacts', deal.primaryContactId) : null;
+  const track = deal.track || 'pipeline';
+  const stage = stageDefOf(deal);
+  const value = dealValue(deal);
+  const p = effectiveProbability(deal);
+  const title = deal.name || (account && account.name) || 'Untitled deal';
+  const open = () => (isPhoneLayout() ? openDealSheet(ctx, deal.id) : openDealDrawer(ctx, deal.id));
+
+  const na = deal.nextAction && deal.nextAction.text ? deal.nextAction : null;
+  const naLate = !!(na && na.dueDate && dueBucket(na.dueDate, today) === 'overdue');
+  const last = account ? lastTouchByAcct.get(account.id) : null;
+  const quiet = last ? daysSince(last, today) : null;
+
+  const row = el('div', { class: 'fc-row', 'data-deal-id': deal.id }, [
+    el('div', { class: 'fc-main' }, [
+      el('div', { class: 'fc-name' }, [
+        el('button', { class: 'fc-open', type: 'button', text: title, title: 'Open this deal', onClick: open }),
+        account && account.name !== title ? el('span', { class: 'fc-acct', text: account.name }) : null,
+      ]),
+      el('div', { class: 'fc-person' }, contact
+        ? [personLink(contact, account && account.name),
+           contact.title ? el('span', { class: 'muted', text: ' · ' + contact.title }) : null]
+        : [el('span', { class: 'muted', text: 'No contact on this deal' })]),
+      na ? el('div', {
+        class: 'fc-next' + (naLate ? ' over' : ''),
+        text: 'Next: ' + na.text + (na.dueDate ? ' · due ' + closeDateText(na.dueDate, today) : ''),
+      }) : null,
+    ]),
+    el('div', { class: 'fc-pct' }, [closePctSelect(ctx, deal)]),
+    el('div', { class: 'fc-meta' }, [
+      el('div', { class: 'fc-stage' }, [el('span', {
+        class: 'chip' + (track === 'pilot' ? ' fc-pilot' : ''),
+        text: track === 'pilot' ? 'Pilot · ' + sheetLabel(stage) : stage.label,
+      })]),
+      el('div', { class: 'fc-val' + (value ? '' : ' none') }, value
+        ? [fmtMoney(value), el('span', { class: 'fc-lbl', text: ' deal' })]
+        : ['No value']),
+      el('div', { class: 'fc-close' }, [closeDateChip(ctx, deal, today)]),
+      el('div', { class: 'fc-touch' + (quiet !== null && quiet > 21 ? ' cold' : '') }, quiet === null
+        ? ['No activity']
+        : [el('span', { class: 'fc-lbl', text: 'Touched ' }), quiet <= 0 ? 'today' : quiet + 'd ago']),
+    ]),
+    el('div', { class: 'fc-weighted' + (value ? '' : ' none') }, [
+      el('span', { text: value ? fmtMoney(Math.round(value * p)) : '—' }),
+      el('span', { class: 'fc-lbl', text: 'weighted' }),
+    ]),
+  ]);
+  // Anywhere on the row that isn't a control opens the deal.
+  row.addEventListener('click', e => {
+    if (e.target.closest('button, input, select, a, label')) return;
+    open();
+  });
+  return row;
+}
+
+/* Whether a band shows its rows: searching opens everything; otherwise your
+   last click wins; otherwise only a long Long shot band starts folded. */
+function forecastBandIsOpen(band, count, filtering) {
+  if (filtering) return true;
+  if (band.id in forecastBandOpen) return forecastBandOpen[band.id];
+  return band.id !== 'longshot' || count <= LONG_SHOT_FOLD;
+}
+
+function forecastBandSection(band, deals, rows, { open, onToggle }) {
+  const weighted = deals.reduce((n, d) => n + weightedValue(d), 0);
+  const total = deals.reduce((n, d) => n + dealValue(d), 0);
+  const head = el('button', {
+    class: 'fc-band-head', type: 'button', 'aria-expanded': open ? 'true' : 'false',
+    onClick: () => onToggle(band.id, !open),
+  }, [
+    el('span', { class: 'fc-caret' + (open ? ' open' : '') }, [icon('chevron')]),
+    el('span', { class: 'fc-dot ' + band.id }),
+    el('span', { class: 'fc-band-name', text: band.label }),
+    el('span', { class: 'fc-band-range', text: band.range }),
+    el('span', { class: 'count', text: `${deals.length} deal${deals.length === 1 ? '' : 's'}` }),
+    el('span', { class: 'fc-band-sum' }, [
+      el('strong', { text: fmtMoney(Math.round(weighted)) }), ` weighted · ${fmtMoney(total)} total`,
+    ]),
+  ]);
+  return el('section', { class: 'fc-band', 'data-band': band.id }, [
+    head,
+    open
+      ? el('div', { class: 'fc-list' }, rows.length
+          ? rows
+          : [el('div', { class: 'fc-empty-band', text: 'No deals in this band right now.' })])
+      : null,
+  ]);
+}
+
+function renderForecast(root, ctx, param) {
+  // A link like #/forecast/pipeline picks the filter once; drop it from the
+  // URL so later re-renders keep whatever the user clicks next.
+  if (param && FORECAST_TRACKS.some(([id]) => id === param)) {
+    forecastTrack = param;
+    history.replaceState(null, '', '#/forecast');
+  }
+  const today = todayStr();
+  const allDeals = ctx.store.list('deals');
+  const openDeals = allDeals.filter(isForecastable);
+  const onTrackNow = d => forecastTrack === 'all' || (d.track || 'pipeline') === forecastTrack;
+  const deals = openDeals.filter(onTrackNow);
+
+  const acctById = new Map(ctx.store.list('accounts').map(a => [a.id, a]));
+  // Most recent past activity per account (future-dated entries are plans, not touches).
+  const lastTouchByAcct = new Map();
+  for (const i of ctx.store.list('interactions')) {
+    const ds = (i.date || '').slice(0, 10);
+    if (!i.accountId || !ds || ds > today) continue;
+    const cur = lastTouchByAcct.get(i.accountId);
+    if (!cur || ds > cur) lastTouchByAcct.set(i.accountId, ds);
+  }
+
+  // ---- Headline numbers (follow the board filter, not the search) -------
+  const sum = (list, f) => list.reduce((n, d) => n + f(d), 0);
+  const scope = forecastTrack === 'pilot' ? 'pilots' : forecastTrack === 'pipeline' ? 'pipeline' : 'pipeline + pilots';
+  const likely = deals.filter(d => effectiveProbability(d) >= 0.5 - 1e-9);
+  const setByHand = deals.filter(d => customProbability(d) !== null).length;
+  const noValueCount = deals.filter(d => !dealValue(d)).length;
+  const kpi = (label, value, sub) => el('div', { class: 'card kpi' }, [
+    el('div', { class: 'kpi-label', text: label }),
+    el('div', { class: 'kpi-value', text: value }),
+    el('div', { class: 'muted', text: sub }),
+  ]);
+  const kpis = el('div', { class: 'kpi-grid fc-kpis' }, [
+    kpi('Weighted forecast', fmtMoney(Math.round(sum(deals, weightedValue))), `value × close %, ${scope}`),
+    kpi('Likely to close', fmtMoney(sum(likely, dealValue)),
+      `${likely.length} deal${likely.length === 1 ? '' : 's'} at 50% or better`),
+    kpi('Open deals', String(deals.length), `${fmtMoney(sum(deals, dealValue))} if every one closed`),
+    kpi('Close % set by you', String(setByHand), setByHand
+      ? `the other ${deals.length - setByHand} are on Auto`
+      : 'all on Auto (stage default)'),
+  ]);
+
+  // ---- When it lands: weighted value by expected close date ------------
+  const WHEN = [
+    ['past', 'Close date passed'],
+    ['q0', `${quarterName(today, 0)} · this quarter`],
+    ['q1', quarterName(today, 1)],
+    ['q2', quarterName(today, 2)],
+    ['later', 'Later'],
+    ['none', 'No close date'],
+  ];
+  const when = new Map(WHEN.map(([id]) => [id, { n: 0, w: 0 }]));
+  for (const d of deals) {
+    const b = when.get(closeBucket(d.expectedCloseDate, today));
+    b.n += 1; b.w += weightedValue(d);
+  }
+  const dated = deals.length - when.get('none').n;
+  const whenBlock = dated
+    ? el('div', { class: 'fc-when-wrap' }, [
+        el('h2', { class: 'fc-sub', text: 'When it lands' }),
+        el('div', { class: 'muted fc-sub-note', text: 'Weighted value by expected close date' }),
+        el('div', { class: 'fc-when' }, WHEN
+          .filter(([id]) => (id !== 'past' && id !== 'later') || when.get(id).n)
+          .map(([id, label]) => {
+            const b = when.get(id);
+            return el('div', { class: 'card fc-when-card' + (id === 'past' ? ' past' : '') }, [
+              el('div', { class: 'kpi-label', text: label }),
+              el('div', { class: 'kpi-value', text: fmtMoney(Math.round(b.w)) }),
+              el('div', { class: 'muted', text: `${b.n} deal${b.n === 1 ? '' : 's'}` }),
+            ]);
+          })),
+      ])
+    : (deals.length
+        ? el('div', { class: 'muted fc-hint', text: 'Tip: give deals an expected close date and this page will show which quarter the money lands in.' })
+        : null);
+
+  // ---- Controls ----------------------------------------------------------
+  const trackBtns = el('div', { class: 'toggle-row', role: 'group', 'aria-label': 'Which deals to include' },
+    FORECAST_TRACKS.map(([id, label]) => {
+      const n = id === 'all' ? openDeals.length : openDeals.filter(d => (d.track || 'pipeline') === id).length;
+      return el('button', {
+        class: 'toggle-btn' + (forecastTrack === id ? ' active' : ''), type: 'button',
+        'aria-pressed': forecastTrack === id ? 'true' : 'false',
+        onClick: () => {
+          if (forecastTrack === id) return;
+          forecastTrack = id;
+          root.replaceChildren();
+          renderForecast(root, ctx);
+        },
+      }, [label, el('span', { class: 'fc-n', text: String(n) })]);
+    }));
+
+  const search = el('input', {
+    type: 'search', class: 'board-search', placeholder: 'Search deals, companies, people…',
+    'aria-label': 'Search the forecast',
+  });
+  search.value = forecastQuery;
+  const sortSel = el('select', { class: 'fc-sort', 'aria-label': 'Sort deals by' },
+    FORECAST_SORTS.map(([id, label]) => el('option', { value: id, text: 'Sort by ' + label.toLowerCase() })));
+  sortSel.value = forecastSort;
+  const noValueBtn = (noValueCount || forecastNoValueOnly) ? el('button', {
+    class: 'filter-chip' + (forecastNoValueOnly ? ' active' : ''), type: 'button',
+    title: 'Deals with no dollar value add $0 to the forecast',
+    text: `No value · ${noValueCount}`,
+  }) : null;
+  const hits = el('span', { class: 'muted board-hits' });
+  const listSlot = el('div', { class: 'fc-bands' });
+
+  function drawList() {
+    const q = forecastQuery.trim().toLowerCase();
+    const filtering = !!q || forecastNoValueOnly;
+    const shown = deals.filter(d => matchesQuery(ctx, d, q) && (!forecastNoValueOnly || !dealValue(d)));
+    shown.sort(forecastCompare(forecastSort));
+    hits.textContent = filtering ? `${shown.length} of ${deals.length}` : '';
+
+    // A deal you just re-scored may have moved bands: make sure it's visible.
+    const flashDeal = forecastFlashId ? shown.find(d => d.id === forecastFlashId) : null;
+    if (flashDeal) forecastBandOpen[forecastBandOf(flashDeal).id] = true;
+
+    const head = (label, sortId, num) => sortId
+      ? el('button', {
+          class: 'fc-h' + (num ? ' num' : '') + (forecastSort === sortId ? ' on' : ''), type: 'button',
+          title: 'Sort by ' + label.toLowerCase(),
+          onClick: () => { forecastSort = sortId; sortSel.value = sortId; drawList(); },
+        }, [label, forecastSort === sortId ? (sortId === 'close' ? ' ↑' : ' ↓') : ''])
+      : el('div', { class: 'fc-h' + (num ? ' num' : ''), text: label });
+    const header = el('div', { class: 'fc-head' }, [
+      head('Deal · person'), head('Stage'), head('Close %', 'probability'), head('Value', 'value', true),
+      head('Weighted', 'weighted', true), head('Expected close', 'close'), head('Last touch', null, true),
+    ]);
+
+    const opts = { today, acctById, lastTouchByAcct };
+    const sections = FORECAST_BANDS.map(band => {
+      const inBand = shown.filter(d => forecastBandOf(d).id === band.id);
+      if (filtering && !inBand.length) return null;
+      const isOpen = forecastBandIsOpen(band, inBand.length, filtering);
+      return forecastBandSection(band, inBand, isOpen ? inBand.map(d => forecastRow(ctx, d, opts)) : [], {
+        open: isOpen,
+        onToggle: (id, next) => { forecastBandOpen[id] = next; drawList(); },
+      });
+    }).filter(Boolean);
+
+    listSlot.replaceChildren(
+      ...(shown.length ? [header, ...sections] : [el('div', { class: 'empty', text: filtering
+        ? 'No deals match.'
+        : 'No open deals here yet. Deals on the Pipeline and Pilot boards show up on this page.' })]),
+    );
+
+    if (forecastFlashId) {
+      const id = forecastFlashId;
+      forecastFlashId = null;
+      requestAnimationFrame(() => {
+        const row = listSlot.querySelector(`[data-deal-id="${CSS.escape(id)}"]`);
+        if (!row) return;
+        row.classList.add('flash');
+        row.scrollIntoView({ block: 'nearest' });
+      });
+    }
+  }
+
+  search.addEventListener('input', () => { forecastSearchFocus = true; forecastQuery = search.value; drawList(); });
+  search.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { search.value = ''; forecastQuery = ''; drawList(); }
+  });
+  search.addEventListener('focus', () => { forecastSearchFocus = true; });
+  search.addEventListener('blur', () => { forecastSearchFocus = false; });
+  sortSel.addEventListener('change', () => { forecastSort = sortSel.value; drawList(); });
+  if (noValueBtn) {
+    noValueBtn.addEventListener('click', () => {
+      forecastNoValueOnly = !forecastNoValueOnly;
+      noValueBtn.classList.toggle('active', forecastNoValueOnly);
+      drawList();
+    });
+  }
+  drawList();
+
+  const legend = el('details', { class: 'fc-legend' }, [
+    el('summary', { text: 'How the close % works' }),
+    el('div', { class: 'fc-legend-body' }, [
+      el('p', { text: 'Weighted value = deal value × close %. A $100k deal at 40% adds $40k to the forecast.' }),
+      el('p', { text: 'Auto uses the deal’s stage. Pipeline: '
+        + STAGES.filter(s => !s.isClosed).map(s => `${s.label} ${pctLabel(s.probability)}`).join(' · ')
+        + '. Pilots: ' + PILOT_STAGES.map(s => `${sheetLabel(s)} ${pctLabel(s.probability)}`).join(' · ') + '.' }),
+      el('p', { text: 'Pick your own % when you know more than the stage does. It stays until you set it back to Auto, even if the deal changes stage.' }),
+    ]),
+  ]);
+
+  const parked = allDeals.filter(d => d.track === 'backburner').length;
+
+  root.append(
+    el('h1', { text: 'Forecast' }),
+    el('div', { class: 'muted fc-intro', text: 'Open deals ranked by weighted value: deal value × the chance it closes. Change a deal’s close % or expected close date right in the list.' }),
+    legend,
+    kpis,
+    whenBlock,
+    el('div', { class: 'fc-controls' }, [trackBtns, search, sortSel, noValueBtn, hits]),
+    listSlot,
+    el('div', { class: 'muted fc-foot', text: `Not counted here: closed deals, customers, and ${parked} back-burner deal${parked === 1 ? '' : 's'}.` }),
+  );
+  // A teammate's edit re-renders the page mid-typing; keep the cursor in the box.
+  if (forecastSearchFocus) {
+    search.focus();
+    search.setSelectionRange(search.value.length, search.value.length);
+  }
+}
+
+
 /* ===== js/views/dashboard.js ===== */
 
 /* The landing page: a single-screen command center. Answers "what's the state
@@ -2913,14 +3522,14 @@ function renderDashboard(root, ctx) {
   // ---- KPI cards -------------------------------------------------------
   const kpis = [
     ['Open pipeline', fmtMoney(openPipelineValue(pipelineOpen)), `${pipelineOpen.length} open deals`],
-    ['Weighted forecast', fmtMoney(weightedForecast(pipelineOpen)), 'probability-adjusted'],
+    ['Weighted forecast', fmtMoney(weightedForecast(pipelineOpen)), 'probability-adjusted · open Forecast', '#/forecast/pipeline'],
     ['Active pilots', String(pilots.length), fmtMoney(pilots.reduce((n, d) => n + (d.value || 0), 0)) + ' in trial'],
     ['Customers', String(custActive.length), fmtMoney(Math.round(custActive.reduce((n, d) => n + (d.stage === 'monthly' ? (d.value || 0) * 12 : (d.value || 0)), 0))) + ' ARR'],
     ['Accounts', String(accounts.length), `${accounts.filter(a => (a.status || 'active') === 'active').length} active`],
     ['Onboarded', String(contacts.filter(c => c.onboarded).length), 'people on the platform'],
   ];
-  const kpiGrid = el('div', { class: 'kpi-grid' }, kpis.map(([label, value, sub]) =>
-    el('div', { class: 'card kpi' }, [
+  const kpiGrid = el('div', { class: 'kpi-grid' }, kpis.map(([label, value, sub, href]) =>
+    el(href ? 'a' : 'div', { class: 'card kpi' + (href ? ' kpi-link' : ''), href: href || null }, [
       el('div', { class: 'kpi-label', text: label }),
       el('div', { class: 'kpi-value', text: value }),
       el('div', { class: 'muted', text: sub }),
@@ -4060,10 +4669,10 @@ function mountBrainDump(ctx) {
    generic bottom "action sheet" used by the + and More tabs. Pure layout and
    routing; data views render into #view-root as before. */
 
-const SIDE_MAIN = [['today', 'Today'], ['pipeline', 'Pipeline'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['accounts', 'Accounts'], ['contacts', 'Contacts']];
+const SIDE_MAIN = [['today', 'Today'], ['pipeline', 'Pipeline'], ['forecast', 'Forecast'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['accounts', 'Accounts'], ['contacts', 'Contacts']];
 const SIDE_MORE = [['learnings', 'Learnings'], ['playbook', 'Playbook'], ['shawmut', 'Shawmut']];
 // Routes reachable from the phone "More" tab (everything not on the tab bar).
-const MORE_ROUTES = [['pilot', 'Pilots'], ['customers', 'Customers'], ['contacts', 'Contacts'], ['learnings', 'Learnings'], ['playbook', 'Playbook'], ['shawmut', 'Shawmut'], ['dashboard', 'Overview'], ['settings', 'Settings']];
+const MORE_ROUTES = [['forecast', 'Forecast'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['contacts', 'Contacts'], ['learnings', 'Learnings'], ['playbook', 'Playbook'], ['shawmut', 'Shawmut'], ['dashboard', 'Overview'], ['settings', 'Settings']];
 const ROUTE_ICON = { dashboard: 'overview' };
 
 let actionSheetKeys = null;
@@ -4149,6 +4758,7 @@ const ROUTES = {
   dashboard: renderDashboard,
   today: renderToday,
   pipeline: renderPipeline,
+  forecast: renderForecast,
   pilot: renderPilot,
   customers: renderCustomers,
   accounts: renderAccounts,
