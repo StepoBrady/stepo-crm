@@ -719,6 +719,115 @@ select.fc-pct-select.auto { font-weight: 500; color: var(--ink-dim); border-styl
   .fc-band-sum { margin-left: 0; width: 100%; padding-left: 28px; }
   .fc-controls .board-search { max-width: none; flex-basis: 100%; }
 }
+/* ── Projects tab (moved in from the Projects Hub) ───────────────────── */
+.pj-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.pj-top h1 { margin-right: auto; }
+.pj-metrics { margin-bottom: 14px; }
+.pj-metric { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pj-metric:hover .metric-label { color: var(--accent-text); }
+.metric-value.pj-hot { color: var(--danger); }
+.pj-tabs { margin-bottom: 12px; flex-wrap: wrap; }
+.pj-chip { display: inline-flex; align-items: center; gap: 6px; }
+.pj-n { opacity: .65; font-weight: 500; }
+.pj-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.pj-area { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-dim); }
+.pj-areas { display: flex; flex-direction: column; gap: 24px; }
+.pj-area-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.pj-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start; }
+.pj-card { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 72px; }
+.pj-card.flash { animation: fc-flash 1.8s ease-out; }
+.pj-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.pj-title { font-size: 15px; line-height: 1.3; }
+.pj-who { font-size: 12.5px; }
+a.pj-acct { color: var(--accent-text); font-weight: 600; text-decoration: none; font-size: 12.5px; }
+a.pj-acct:hover { text-decoration: underline; }
+.pj-next { display: flex; gap: 8px; align-items: baseline; font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; }
+.pj-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-dim); flex: 0 0 auto; }
+.pj-tasks-head { display: flex; justify-content: space-between; margin-top: 2px; }
+.pj-tasks, .pj-plist { list-style: none; margin: 0; padding: 0; }
+.pj-plist { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pj-task { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.pj-tasks > .pj-task:first-child { border-top: 0; }
+.pj-plist > .pj-task { padding: 10px 14px; }
+.pj-plist > .pj-task:first-child { border-top: 0; }
+.pj-task.editing { display: block; }
+input.pj-tick { width: 18px; height: 18px; margin: 1px 0 0; padding: 0; flex: 0 0 auto; accent-color: var(--accent-text); cursor: pointer; }
+.pj-task-body { flex: 1; min-width: 0; }
+.pj-task-text {
+  display: block; width: 100%; border: 0; background: none; padding: 0; margin: 0;
+  font: inherit; font-size: 13.5px; line-height: 1.4; color: var(--ink); text-align: left;
+  cursor: text; text-decoration: none; overflow-wrap: anywhere;
+}
+a.pj-task-text { cursor: pointer; font-weight: 600; }
+a.pj-task-text:hover { text-decoration: underline; }
+.pj-task.done .pj-task-text { text-decoration: line-through; color: var(--ink-dim); }
+.pj-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 3px; font-size: 12px; color: var(--ink-dim); }
+.pj-meta .chip { font-size: 11.5px; }
+a.pj-proj-link { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-dim); text-decoration: none; font-weight: 600; min-width: 0; }
+a.pj-proj-link:hover { color: var(--ink); text-decoration: underline; }
+a.pj-link { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+a.pj-link:hover { text-decoration: underline; }
+.pj-flag { width: 18px; text-align: center; color: var(--warn); flex: 0 0 auto; line-height: 1.4; }
+.pj-show-done { align-self: flex-start; border: 0; background: none; padding: 2px 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--accent-text); cursor: pointer; }
+.pj-show-done:hover { text-decoration: underline; }
+.pj-add { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pj-add input[type="text"] { flex: 1 1 200px; min-width: 0; padding: 7px 10px; background: transparent; border-style: dashed; }
+.pj-add input[type="text"]:focus { background: var(--bg); border-style: solid; }
+.pj-add input[type="date"] { display: none; flex: 0 0 auto; width: 150px; padding: 6px 8px; }
+.pj-add .btn { display: none; }
+.pj-add.has-draft input[type="date"] { display: block; }
+.pj-add.has-draft .btn { display: inline-flex; }
+.pj-edit { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.pj-edit-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pj-edit-row input[type="date"] { width: 160px; flex: 0 0 auto; padding: 6px 8px; }
+.pj-del { margin-left: auto; }
+.btn.pj-del.armed, .btn.pj-del.armed:hover { background: var(--danger); color: #fff; }
+.pj-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pj-links { display: flex; flex-wrap: wrap; gap: 4px 12px; flex: 1 1 auto; min-width: 0; font-size: 12.5px; }
+.pj-links a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+.pj-links a:hover { text-decoration: underline; }
+.pj-actions { display: flex; gap: 4px; margin-left: auto; }
+.pj-notes { white-space: pre-wrap; font-size: 13px; color: var(--ink-dim); border-left: 2px solid var(--line); padding-left: 10px; }
+.chip.pj-st-active { background: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); color: var(--ink); }
+.chip.pj-st-waiting { background: transparent; color: var(--warn); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); }
+.chip.pj-st-done { background: transparent; color: var(--accent-text); }
+.chip.pj-prio { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 40%, transparent); }
+.pj-empty { text-align: center; padding: 28px 18px; }
+.pj-empty h2 { margin-bottom: 6px; }
+.pj-empty p { margin: 0; font-size: 13px; }
+.pj-late h2 { color: var(--danger); }
+.pj-punch .section { margin-bottom: 22px; }
+a.pj-more { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--accent-text); text-decoration: none; }
+a.pj-more:hover { text-decoration: underline; }
+.pj-acct-proj { margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+a.pj-acct-name { font-weight: 700; color: var(--ink); text-decoration: none; }
+a.pj-acct-name:hover { text-decoration: underline; }
+.pj-done-row .pj-meta { margin-top: 4px; }
+.pj-form-err { color: var(--danger); font-size: 12.5px; min-height: 18px; margin-top: 10px; }
+.pj-form input[type="checkbox"] { width: 18px; height: 18px; padding: 0; accent-color: var(--accent-text); }
+.pj-prio-field { display: flex; align-items: flex-end; padding-bottom: 10px; }
+.pj-link-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px; margin-bottom: 6px; }
+.pj-form .actions { align-items: center; }
+.pj-form .actions .grow { flex: 1; }
+.pj-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(520px, calc(100vw - 28px));
+  padding: 8px 8px 8px 16px; border-radius: 12px; background: var(--ink); color: var(--bg);
+  box-shadow: var(--shadow); font-size: 13.5px;
+}
+.pj-toast .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-toast .btn, .pj-toast .btn:hover { background: transparent; color: var(--accent); border-color: transparent; min-height: 32px; }
+@media (max-width: 899px) {
+  .pj-grid { grid-template-columns: 1fr; }
+  .pj-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .pj-task-text { font-size: 15px; }
+  input.pj-tick { width: 22px; height: 22px; }
+  .pj-link-row { grid-template-columns: 1fr; }
+  .pj-actions { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-card.flash { animation: none; outline: 2px solid var(--accent-text); outline-offset: 2px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -969,6 +1078,48 @@ function makeInteraction(fields, now) {
     fields,
     ['accountId', 'dealId', 'contactIds', 'date', 'type',
      'summary', 'artifactName', 'artifactUrl', 'direction', 'notes'],
+    now,
+  );
+}
+
+/* Projects and tasks: the personal to-do list moved in from the Projects Hub.
+   Private to their owner (row-level security on owner_id). */
+const PROJECT_AREAS = [
+  { id: 'stepoai',  label: 'StepoAI',     color: '#7FB800' },
+  { id: 'ksc',      label: 'Keene State', color: '#C8102E' },
+  { id: 'workwise', label: 'WorkWISE NH', color: '#2F6FDE' },
+  { id: 'speaking', label: 'Speaking',    color: '#E08A00' },
+  { id: 'personal', label: 'Personal',    color: '#8E8E93' },
+];
+const PROJECT_AREA_IDS = PROJECT_AREAS.map(a => a.id);
+function projectAreaById(id) {
+  return PROJECT_AREAS.find(a => a.id === id) || PROJECT_AREAS[PROJECT_AREAS.length - 1];
+}
+const PROJECT_STATUSES = [
+  { id: 'active',  label: 'In progress' },
+  { id: 'todo',    label: 'To do' },
+  { id: 'waiting', label: 'Waiting' },
+  { id: 'done',    label: 'Done' },
+];
+function projectStatusById(id) { return PROJECT_STATUSES.find(s => s.id === id) || null; }
+
+function makeProject(fields, now) {
+  return build(
+    {
+      accountId: null, name: '', area: 'stepoai', status: 'active', priority: 'normal',
+      dueDate: null, who: '', nextStep: '', notes: '', links: [], doneAt: null,
+    },
+    fields,
+    ['accountId', 'name', 'area', 'status', 'priority', 'dueDate', 'who', 'nextStep', 'notes', 'links', 'doneAt'],
+    now,
+  );
+}
+
+function makeTask(fields, now) {
+  return build(
+    { projectId: null, text: '', done: false, dueDate: null, linkLabel: '', linkUrl: '', sortOrder: 0, doneAt: null },
+    fields,
+    ['projectId', 'text', 'done', 'dueDate', 'linkLabel', 'linkUrl', 'sortOrder', 'doneAt'],
     now,
   );
 }
@@ -1259,6 +1410,8 @@ const ICON_PATHS = {
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   paperclip: '<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  projects: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/>',
+  task: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
 };
 
@@ -1287,8 +1440,17 @@ const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 const FACTORIES = {
   accounts: makeAccount, contacts: makeContact, deals: makeDeal,
   interactions: makeInteraction, learnings: makeLearning,
+  projects: makeProject, tasks: makeTask,
 };
-const TABLES = Object.keys(FACTORIES);
+/* Private, per-person tables (row-level security: owner only). They load on
+   their own and tolerantly, so a missing table never takes the CRM down. */
+const OPTIONAL_TABLES = ['projects', 'tasks'];
+const TABLES = Object.keys(FACTORIES).filter(t => !OPTIONAL_TABLES.includes(t));
+function isMissingTable(error) {
+  const code = error && error.code;
+  return code === 'PGRST205' || code === '42P01'
+    || /schema cache|does not exist/i.test(String((error && error.message) || ''));
+}
 
 let sessionUser = null;
 function setSessionUser(u) { sessionUser = u; }
@@ -1366,9 +1528,12 @@ function flagSaveOk() {
 }
 
 function createRemoteStore() {
-  let doc = { accounts: [], contacts: [], deals: [], interactions: [], learnings: [] };
+  let doc = { accounts: [], contacts: [], deals: [], interactions: [], learnings: [], projects: [], tasks: [] };
   const listeners = new Set();
   let lastError = null;
+  // null = loaded; 'loading'; 'missing' = table not created yet; else an error message.
+  const optionalState = { projects: 'loading', tasks: 'loading' };
+  let privateChannel = null;
 
   function notify() { for (const fn of listeners) fn(doc); }
   function coll(name) { if (!FACTORIES[name]) throw new Error('Unknown collection: ' + name); return doc[name]; }
@@ -1400,6 +1565,22 @@ function createRemoteStore() {
     return channel;
   }
 
+  // The private tables get their own channel, joined only once they exist: a
+  // subscription to a missing table would break the shared channel above.
+  function startPrivateRealtime() {
+    if (privateChannel) { supa.removeChannel(privateChannel); privateChannel = null; }
+    const tables = OPTIONAL_TABLES.filter(t => optionalState[t] === null);
+    if (!tables.length || !sessionUser) return;
+    privateChannel = supa.channel('crm-private-' + sessionUser.id);
+    for (const table of tables) {
+      privateChannel.on('postgres_changes',
+        { event: '*', schema: 'public', table, filter: 'owner_id=eq.' + sessionUser.id }, payload => {
+          applyRemote(table, payload.eventType, payload.new && payload.new.id ? payload.new : payload.old);
+        });
+    }
+    privateChannel.subscribe();
+  }
+
   return {
     async load() {
       for (const table of TABLES) {
@@ -1407,7 +1588,20 @@ function createRemoteStore() {
         if (error) { lastError = error.message; throw error; }
         doc[table] = (data || []).map(fromRow);
       }
+      for (const table of OPTIONAL_TABLES) {
+        try {
+          const { data, error } = await supa.from(table).select('*').is('deleted_at', null);
+          if (error) throw error;
+          doc[table] = (data || []).map(fromRow);
+          optionalState[table] = null;
+        } catch (error) {
+          doc[table] = [];
+          optionalState[table] = isMissingTable(error) ? 'missing' : String((error && error.message) || 'load failed');
+          console.warn('Private table not loaded:', table, error && error.message);
+        }
+      }
       startRealtime();
+      startPrivateRealtime();
       notify();
     },
 
@@ -1416,7 +1610,7 @@ function createRemoteStore() {
 
     add(name, fields) {
       const rec = FACTORIES[name](fields, now());
-      if (name === 'accounts' && sessionUser) rec.ownerId = sessionUser.id;
+      if ((name === 'accounts' || OPTIONAL_TABLES.includes(name)) && sessionUser) rec.ownerId = sessionUser.id;
       coll(name).push(rec);
       notify();
       supa.from(name).insert(toRow(rec)).then(({ error }) => {
@@ -1449,6 +1643,8 @@ function createRemoteStore() {
 
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     getPersistError() { return lastError; },
+    isAvailable(name) { return !OPTIONAL_TABLES.includes(name) || optionalState[name] === null; },
+    loadError(name) { return OPTIONAL_TABLES.includes(name) ? optionalState[name] : null; },
   };
 }
 
@@ -2663,7 +2859,7 @@ function renderAccountDetail(root, ctx, accountId) {
     editor,
     ...notesBlock,
     el('div', { class: 'detail-cols' }, [
-      el('div', {}, [playbookChecklist(ctx, account), dealBlock(ctx, account), learningBlock(ctx, account), contactBlock(ctx, account)]),
+      el('div', {}, [playbookChecklist(ctx, account), dealBlock(ctx, account), projectBlock(ctx, account), learningBlock(ctx, account), contactBlock(ctx, account)]),
       el('div', {}, [timelineBlock(ctx, account)]),
     ]),
   );
@@ -2800,6 +2996,7 @@ function renderToday(root, ctx) {
 
   root.append(
     el('h1', { text: 'Today' }),
+    ...[pjTodaySection(ctx)].filter(Boolean),
     ...BUCKET_TITLES.map(([key, title]) =>
       section(title, buckets[key].map(d => dealRow(ctx, d, key)))),
     section('Replies owed', owedRows),
@@ -4375,6 +4572,28 @@ function collect(ctx, q) {
       });
     }
   }
+  if (ctx.store.isAvailable('projects') && ctx.store.isAvailable('tasks')) {
+    const projById = new Map(ctx.store.list('projects').map(p => [p.id, p]));
+    for (const p of projById.values()) {
+      if ([p.name, p.who, p.nextStep].join(' ').toLowerCase().includes(query)) {
+        const st = projectStatusById(p.status);
+        hits.push({
+          group: 'Projects', label: p.name || 'Untitled project',
+          sub: [projectAreaById(p.area).label, st && st.label].filter(Boolean).join(' · '),
+          go: () => ctx.route('projects', p.id),
+        });
+      }
+    }
+    for (const t of ctx.store.list('tasks')) {
+      const p = projById.get(t.projectId);
+      if (p && String(t.text || '').toLowerCase().includes(query)) {
+        hits.push({
+          group: 'Tasks', label: t.text, sub: (t.done ? 'Done · ' : '') + (p.name || ''),
+          go: () => ctx.route('projects', p.id),
+        });
+      }
+    }
+  }
   for (const i of ctx.store.list('interactions')) {
     if (`${i.summary} ${i.artifactName}`.toLowerCase().includes(query)) {
       const acct = ctx.store.get('accounts', i.accountId);
@@ -4392,7 +4611,7 @@ function openSearch(ctx) {
   const root = document.getElementById('overlay-root');
   closeAllOverlays();
 
-  const input = el('input', { placeholder: 'Search accounts, contacts, deals, activity…' });
+  const input = el('input', { placeholder: 'Search accounts, contacts, deals, projects, activity…' });
   const results = el('div', {});
 
   function draw() {
@@ -4664,15 +4883,873 @@ function mountBrainDump(ctx) {
 }
 
 
+/* ===== js/views/projects.js ===== */
+/* Projects and tasks: the personal to-do list that used to live in the
+   separate Projects Hub page. Rows are private to the signed-in person through
+   row-level security (owner_id), so this tab only ever shows your own work; a
+   teammate signed in to the CRM sees an empty list of their own. A project can
+   point at a CRM account: its open tasks then also show on that account's page,
+   and anything due within a week shows on Today.
+   The whole view re-renders on every store change, so UI state (filter, open
+   notes, the task being edited, half-typed tasks) lives in PJ and survives. */
+
+const PJ_VIEWS = [['punch', 'Punch list'], ['list', 'Projects'], ['done', 'Done']];
+const PJ_AREA_KEY = 'stepoCrm.projects.area';
+const PJ = {
+  ctx: null,
+  area: (() => { try { return localStorage.getItem(PJ_AREA_KEY) || 'all'; } catch (_) { return 'all'; } })(),
+  notesOpen: new Set(),
+  doneOpen: new Set(),
+  editingTask: null,
+  editHash: null,
+  armed: null,
+  drafts: new Map(),
+  focusKey: null,
+  seenHash: null,
+  lastProject: null,
+};
+
+function pjRefresh() {
+  if (PJ.ctx && PJ.ctx.refresh) PJ.ctx.refresh();
+}
+
+/* Inputs that carry a data-key keep focus (and the caret) across re-renders.
+   app.js calls these around every render. */
+function pjCaptureFocus(root) {
+  if (PJ.focusKey) { const key = PJ.focusKey; PJ.focusKey = null; return { key, toEnd: true }; }
+  const a = document.activeElement;
+  if (a && a.dataset && a.dataset.key && root.contains(a)) {
+    let s = null, e = null;
+    try { s = a.selectionStart; e = a.selectionEnd; } catch (_) { /* not a text field */ }
+    return { key: a.dataset.key, s, e };
+  }
+  return null;
+}
+function pjRestoreFocus(root, memo) {
+  if (!memo) return;
+  const target = Array.from(root.querySelectorAll('[data-key]')).find(n => n.dataset.key === memo.key);
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  try {
+    if (memo.toEnd && target.type === 'text') { const n = target.value.length; target.setSelectionRange(n, n); }
+    else if (typeof memo.s === 'number') target.setSelectionRange(memo.s, memo.e);
+  } catch (_) { /* date inputs have no selection */ }
+}
+
+/* A small "Checked off · Undo" note that sits outside the view, so the
+   re-render after the change does not wipe it. */
+let pjToastTimer = null;
+function pjToast(text, undo) {
+  const old = document.getElementById('pj-toast');
+  if (old) old.remove();
+  clearTimeout(pjToastTimer);
+  const t = el('div', { id: 'pj-toast', class: 'pj-toast', role: 'status' }, [
+    el('span', { class: 'grow', text }),
+    undo ? el('button', {
+      type: 'button', class: 'btn btn-sm', text: 'Undo',
+      onClick: () => { clearTimeout(pjToastTimer); t.remove(); undo(); },
+    }) : null,
+  ]);
+  document.body.append(t);
+  pjToastTimer = setTimeout(() => t.remove(), 6000);
+}
+
+function pjReady(ctx) {
+  return !!(ctx.store.isAvailable && ctx.store.isAvailable('projects') && ctx.store.isAvailable('tasks'));
+}
+function pjAreaOf(p) { return PROJECT_AREA_IDS.includes(p.area) ? p.area : 'personal'; }
+function pjStatus(p) { return projectStatusById(p.status) ? p.status : 'todo'; }
+function pjIsOpen(p) { return pjStatus(p) !== 'done'; }
+function pjInArea(p) { return PJ.area === 'all' || pjAreaOf(p) === PJ.area; }
+function pjIsDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function pjDueKey(d) { return pjIsDate(d) ? d : '9999-99-99'; }
+
+function pjCmpProjects(a, b) {
+  const wa = pjStatus(a) === 'waiting' ? 1 : 0, wb = pjStatus(b) === 'waiting' ? 1 : 0;
+  if (wa !== wb) return wa - wb;
+  const pa = a.priority === 'high' ? 0 : 1, pb = b.priority === 'high' ? 0 : 1;
+  if (pa !== pb) return pa - pb;
+  const da = pjDueKey(a.dueDate), dz = pjDueKey(b.dueDate);
+  if (da !== dz) return da < dz ? -1 : 1;
+  return String(a.createdAt || '').localeCompare(String(b.createdAt || ''))
+    || String(a.name || '').localeCompare(String(b.name || ''));
+}
+function pjCmpTasks(a, b) {
+  const da = pjDueKey(a.dueDate), dz = pjDueKey(b.dueDate);
+  if (da !== dz) return da < dz ? -1 : 1;
+  const oa = Number(a.sortOrder) || 0, oz = Number(b.sortOrder) || 0;
+  if (oa !== oz) return oa - oz;
+  return String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+}
+function pjCmpItems(a, b) {
+  const da = pjDueKey(a.due), dz = pjDueKey(b.due);
+  if (da !== dz) return da < dz ? -1 : 1;
+  const pc = pjCmpProjects(a.p, b.p);
+  if (pc !== 0) return pc;
+  if (a.kind !== b.kind) return a.kind === 'deadline' ? -1 : 1;
+  return a.t && b.t ? pjCmpTasks(a.t, b.t) : 0;
+}
+
+/* Date-only strings are handled without local Date parsing (see dueBucket). */
+function pjDayDiff(from, to) {
+  const [y1, m1, d1] = from.split('-').map(Number);
+  const [y2, m2, d2] = to.split('-').map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+}
+function pjWeekday(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+}
+function pjShortDate(dateStr) {
+  const s = fmtDate(dateStr);
+  return dateStr.slice(0, 4) === todayStr().slice(0, 4) ? s.replace(/, \d{4}$/, '') : s;
+}
+/* A timestamp (e.g. doneAt) as the local calendar day. */
+function pjLocalDay(iso) {
+  const t = Date.parse(iso || '');
+  if (isNaN(t)) return '';
+  const d = new Date(t);
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function pjDueLabel(due, today) {
+  const n = pjDayDiff(today, due);
+  if (n < 0) return n === -1 ? '1 day late' : (-n) + ' days late';
+  if (n === 0) return 'Today';
+  if (n === 1) return 'Tomorrow';
+  if (n < 7) return pjWeekday(due) + ', ' + pjShortDate(due);
+  return pjShortDate(due);
+}
+function pjHost(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return 'Link'; }
+}
+function pjNormalizeUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return safeHref(s);
+  if (/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/.test(s)) return safeHref('https://' + s);
+  return null;
+}
+
+function pjDot(area) {
+  return el('span', { class: 'pj-dot', style: 'background:' + projectAreaById(area).color, 'aria-hidden': 'true' });
+}
+function pjAreaTag(area) {
+  return el('span', { class: 'pj-area' }, [pjDot(area), projectAreaById(area).label]);
+}
+function pjStatusChip(p) {
+  const st = pjStatus(p);
+  return el('span', { class: 'chip pj-st-' + st, text: projectStatusById(st).label });
+}
+function pjProjectDue(due, today) {
+  const bucket = dueBucket(due, today);
+  const label = pjDueLabel(due, today);
+  return el('span', {
+    class: 'chip pj-due ' + (bucket === 'overdue' ? 'overdue' : bucket === 'today' ? 'today' : ''),
+    title: 'Project due ' + fmtDate(due),
+    text: bucket === 'overdue' ? 'Due ' + label : 'Due ' + (label === 'Today' || label === 'Tomorrow' ? label.toLowerCase() : label),
+  });
+}
+function pjEmpty(title, text) {
+  return el('div', { class: 'card pj-empty' }, [el('h2', { text: title }), text ? el('p', { class: 'muted', text }) : null]);
+}
+function pjNotReady(ctx) {
+  const why = ctx.store.loadError ? (ctx.store.loadError('projects') || ctx.store.loadError('tasks')) : 'missing';
+  if (why === 'loading') return pjEmpty('Loading your projects…', null);
+  if (why && why !== 'missing') return pjEmpty("Couldn't load your projects", 'Reload the page to try again. (' + why + ')');
+  return pjEmpty('Projects need a one-time database setup',
+    "The projects and tasks tables aren't in the database yet. Once they are added, reload this page.");
+}
+
+function pjDerive(ctx) {
+  const all = ctx.store.list('projects');
+  const byId = new Map(all.map(p => [p.id, p]));
+  const tasksBy = new Map();
+  for (const t of ctx.store.list('tasks')) {
+    if (!byId.has(t.projectId)) continue;
+    if (!tasksBy.has(t.projectId)) tasksBy.set(t.projectId, []);
+    tasksBy.get(t.projectId).push(t);
+  }
+  const open = all.filter(pjIsOpen);
+  const done = all.filter(p => !pjIsOpen(p));
+  const items = [];
+  for (const p of open) {
+    for (const t of (tasksBy.get(p.id) || [])) {
+      if (!t.done) items.push({ kind: 'task', t, p, due: pjIsDate(t.dueDate) ? t.dueDate : null });
+    }
+    if (pjIsDate(p.dueDate)) items.push({ kind: 'deadline', p, due: p.dueDate });
+  }
+  return { all, byId, tasksBy, open, done, items };
+}
+
+/* Open tasks due today or late, for the Today and Projects nav counts. */
+function pjDueCount(ctx) {
+  if (!pjReady(ctx)) return 0;
+  const today = todayStr();
+  return pjDerive(ctx).items.filter(it =>
+    it.kind === 'task' && ['overdue', 'today'].includes(dueBucket(it.due, today))).length;
+}
+
+/* ── tasks ──────────────────────────────────────────────────────────────── */
+function pjToggleTask(ctx, id, done) {
+  const t = ctx.store.get('tasks', id);
+  if (!t) return;
+  ctx.store.update('tasks', id, { done, doneAt: done ? new Date().toISOString() : null });
+  if (done) {
+    pjToast('Checked off: ' + (t.text || 'task'), () => {
+      if (ctx.store.get('tasks', id)) ctx.store.update('tasks', id, { done: false, doneAt: null });
+    });
+  }
+}
+function pjIsEditing(id) {
+  return PJ.editingTask === id && PJ.editHash === location.hash;
+}
+function pjStartEdit(id) {
+  PJ.editingTask = id;
+  PJ.editHash = location.hash;
+  PJ.armed = null;
+  PJ.drafts.delete('et-' + id);
+  PJ.drafts.delete('ed-' + id);
+  PJ.focusKey = 'et-' + id;
+  pjRefresh();
+}
+function pjCancelEdit(id) {
+  PJ.editingTask = null;
+  PJ.armed = null;
+  PJ.drafts.delete('et-' + id);
+  PJ.drafts.delete('ed-' + id);
+  pjRefresh();
+}
+function pjSaveEdit(ctx, id) {
+  const text = (PJ.drafts.get('et-' + id) || '').trim();
+  if (!text) return;
+  const due = PJ.drafts.get('ed-' + id) || '';
+  PJ.editingTask = null;
+  PJ.armed = null;
+  PJ.drafts.delete('et-' + id);
+  PJ.drafts.delete('ed-' + id);
+  if (ctx.store.get('tasks', id)) ctx.store.update('tasks', id, { text, dueDate: pjIsDate(due) ? due : null });
+  else pjRefresh();
+}
+function pjDeleteTask(ctx, id) {
+  const key = 'task:' + id;
+  if (PJ.armed !== key) {
+    PJ.armed = key;
+    pjRefresh();
+    setTimeout(() => { if (PJ.armed === key) { PJ.armed = null; pjRefresh(); } }, 4000);
+    return;
+  }
+  PJ.armed = null;
+  PJ.editingTask = null;
+  if (ctx.store.get('tasks', id)) ctx.store.remove('tasks', id);
+  pjRefresh();
+}
+
+/* Click-to-change due date on a task, the same trick as Today's chips. */
+function pjTaskDueChip(ctx, task, today) {
+  const bucket = dueBucket(task.dueDate, today);
+  const input = el('input', { type: 'date', class: 'chip-date-input', title: 'Change due date' });
+  input.value = task.dueDate;
+  input.addEventListener('click', e => {
+    e.stopPropagation();
+    try { input.showPicker(); } catch (_) { /* older browsers: focus alone opens it */ }
+  });
+  input.addEventListener('change', () => {
+    ctx.store.update('tasks', task.id, { dueDate: pjIsDate(input.value) ? input.value : null });
+  });
+  return el('span', {
+    class: 'chip chip-date ' + (bucket === 'overdue' ? 'overdue' : bucket === 'today' ? 'today' : ''),
+    title: 'Due ' + fmtDate(task.dueDate) + ' (tap to change)',
+  }, [el('span', { text: pjDueLabel(task.dueDate, today) }), input]);
+}
+
+function pjTaskEditor(ctx, t) {
+  const kT = 'et-' + t.id, kD = 'ed-' + t.id;
+  if (!PJ.drafts.has(kT)) PJ.drafts.set(kT, t.text || '');
+  if (!PJ.drafts.has(kD)) PJ.drafts.set(kD, pjIsDate(t.dueDate) ? t.dueDate : '');
+  const text = el('input', { type: 'text', 'data-key': kT, 'aria-label': 'Task' });
+  text.value = PJ.drafts.get(kT);
+  text.addEventListener('input', () => PJ.drafts.set(kT, text.value));
+  text.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pjCancelEdit(t.id); } });
+  const date = el('input', { type: 'date', 'data-key': kD, 'aria-label': 'Due date' });
+  date.value = PJ.drafts.get(kD);
+  date.addEventListener('input', () => PJ.drafts.set(kD, date.value));
+  date.addEventListener('change', () => PJ.drafts.set(kD, date.value));
+  const armed = PJ.armed === 'task:' + t.id;
+  const form = el('form', { class: 'pj-edit' }, [
+    text,
+    el('div', { class: 'pj-edit-row' }, [
+      date,
+      el('button', { type: 'submit', class: 'btn btn-sm btn-accent', text: 'Save' }),
+      el('button', { type: 'button', class: 'btn btn-sm', text: 'Cancel', onClick: () => pjCancelEdit(t.id) }),
+      el('button', {
+        type: 'button', class: 'btn btn-sm btn-ghost btn-danger pj-del' + (armed ? ' armed' : ''),
+        text: armed ? 'Tap again to delete' : 'Delete', onClick: () => pjDeleteTask(ctx, t.id),
+      }),
+    ]),
+  ]);
+  form.addEventListener('submit', e => { e.preventDefault(); pjSaveEdit(ctx, t.id); });
+  return el('li', { class: 'pj-task editing' }, [form]);
+}
+
+/* One task line. opts.project names the project it belongs to (punch list,
+   Today); opts.showAccount adds the linked company. */
+function pjTaskRow(ctx, t, opts = {}) {
+  if (pjIsEditing(t.id)) return pjTaskEditor(ctx, t);
+  const today = todayStr();
+  const tick = el('input', {
+    type: 'checkbox', class: 'pj-tick',
+    'aria-label': (t.done ? 'Mark not done: ' : 'Mark done: ') + (t.text || 'task'),
+  });
+  tick.checked = !!t.done;
+  tick.addEventListener('change', () => pjToggleTask(ctx, t.id, tick.checked));
+  const project = opts.project || null;
+  const account = opts.showAccount && project && project.accountId ? ctx.store.get('accounts', project.accountId) : null;
+  const href = safeHref(t.linkUrl);
+  const doneDay = t.done ? pjLocalDay(t.doneAt) : '';
+  const meta = [
+    project ? el('a', { class: 'pj-proj-link', href: '#/projects/' + project.id }, [pjDot(project.area), el('span', { text: project.name || 'Untitled project' })]) : null,
+    account ? el('a', { class: 'pj-acct', href: '#/account/' + account.id, text: account.name }) : null,
+    !t.done && pjIsDate(t.dueDate) ? pjTaskDueChip(ctx, t, today) : null,
+    doneDay ? el('span', { text: 'Done ' + pjShortDate(doneDay) }) : null,
+    href ? el('a', { class: 'pj-link', href, target: '_blank', rel: 'noopener', text: (t.linkLabel || pjHost(href)) + ' ↗' }) : null,
+  ].filter(Boolean);
+  return el('li', { class: 'pj-task' + (t.done ? ' done' : '') }, [
+    tick,
+    el('div', { class: 'pj-task-body' }, [
+      el('button', { type: 'button', class: 'pj-task-text', title: 'Edit task', text: t.text || 'Untitled task', onClick: () => pjStartEdit(t.id) }),
+      meta.length ? el('div', { class: 'pj-meta' }, meta) : null,
+    ]),
+  ]);
+}
+
+function pjAddTaskForm(ctx, p) {
+  const kT = 'add-' + p.id, kD = 'addd-' + p.id;
+  const draft = PJ.drafts.get(kT) || '';
+  const text = el('input', { type: 'text', 'data-key': kT, placeholder: '+ Add a task', 'aria-label': 'New task for ' + (p.name || 'this project') });
+  text.value = draft;
+  const date = el('input', { type: 'date', 'data-key': kD, 'aria-label': 'Due date for the new task' });
+  date.value = PJ.drafts.get(kD) || '';
+  const form = el('form', { class: 'pj-add' + (draft.trim() ? ' has-draft' : '') }, [
+    text, date, el('button', { type: 'submit', class: 'btn btn-sm btn-accent', text: 'Add' }),
+  ]);
+  text.addEventListener('input', () => {
+    PJ.drafts.set(kT, text.value);
+    form.classList.toggle('has-draft', !!text.value.trim());
+  });
+  date.addEventListener('input', () => PJ.drafts.set(kD, date.value));
+  date.addEventListener('change', () => PJ.drafts.set(kD, date.value));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = (PJ.drafts.get(kT) || '').trim();
+    if (!value) { text.focus(); return; }
+    const due = PJ.drafts.get(kD) || '';
+    PJ.drafts.delete(kT);
+    PJ.drafts.delete(kD);
+    PJ.focusKey = kT;
+    ctx.store.add('tasks', { projectId: p.id, text: value, dueDate: pjIsDate(due) ? due : null, sortOrder: Date.now() });
+  });
+  return form;
+}
+
+/* ── projects ───────────────────────────────────────────────────────────── */
+function pjMarkDone(ctx, p) {
+  const before = pjStatus(p);
+  ctx.store.update('projects', p.id, { status: 'done', doneAt: new Date().toISOString() });
+  pjToast('Project done: ' + (p.name || 'project'), () => {
+    if (ctx.store.get('projects', p.id)) ctx.store.update('projects', p.id, { status: before, doneAt: null });
+  });
+}
+function pjReopen(ctx, p) {
+  ctx.store.update('projects', p.id, { status: 'active', doneAt: null });
+}
+
+function pjCard(ctx, p, tasksBy) {
+  const all = tasksBy.get(p.id) || [];
+  const open = all.filter(t => !t.done).sort(pjCmpTasks);
+  const finished = all.filter(t => t.done)
+    .sort((a, b) => String(b.doneAt || '').localeCompare(String(a.doneAt || '')));
+  const today = todayStr();
+  const account = p.accountId ? ctx.store.get('accounts', p.accountId) : null;
+  const links = (Array.isArray(p.links) ? p.links : [])
+    .map(l => ({ label: l && l.label, url: l && safeHref(l.url) }))
+    .filter(l => l.url);
+  const notesOpen = PJ.notesOpen.has(p.id);
+  const showDone = PJ.doneOpen.has(p.id);
+  return el('article', { class: 'card pj-card', id: 'project-' + p.id }, [
+    el('div', { class: 'pj-card-top' }, [
+      pjStatusChip(p),
+      p.priority === 'high' ? el('span', { class: 'chip pj-prio', text: 'Priority' }) : null,
+      pjIsDate(p.dueDate) ? pjProjectDue(p.dueDate, today) : null,
+    ]),
+    el('h3', { class: 'pj-title', text: p.name || 'Untitled project' }),
+    account || p.who ? el('div', { class: 'pj-who' }, [
+      account ? el('a', { class: 'pj-acct', href: '#/account/' + account.id, text: account.name }) : null,
+      account && p.who ? el('span', { class: 'muted', text: ' · ' }) : null,
+      p.who ? el('span', { class: 'muted', text: p.who }) : null,
+    ]) : null,
+    p.nextStep ? el('div', { class: 'pj-next' }, [el('span', { class: 'pj-label', text: 'Next' }), el('span', { text: p.nextStep })]) : null,
+    all.length ? el('div', { class: 'pj-tasks-head' }, [
+      el('span', { class: 'pj-label', text: 'Tasks' }),
+      el('span', { class: 'pj-label', text: finished.length + ' of ' + all.length + ' done' }),
+    ]) : null,
+    open.length ? el('ul', { class: 'pj-tasks' }, open.map(t => pjTaskRow(ctx, t))) : null,
+    finished.length ? el('button', {
+      type: 'button', class: 'pj-show-done', 'aria-expanded': showDone ? 'true' : 'false',
+      text: showDone ? 'Hide finished tasks' : 'Show ' + finished.length + ' finished',
+      onClick: () => { if (showDone) PJ.doneOpen.delete(p.id); else PJ.doneOpen.add(p.id); pjRefresh(); },
+    }) : null,
+    finished.length && showDone ? el('ul', { class: 'pj-tasks' }, finished.map(t => pjTaskRow(ctx, t))) : null,
+    pjAddTaskForm(ctx, p),
+    el('div', { class: 'pj-foot' }, [
+      el('div', { class: 'pj-links' }, links.map(l =>
+        el('a', { href: l.url, target: '_blank', rel: 'noopener', text: (l.label || pjHost(l.url)) + ' ↗' }))),
+      el('div', { class: 'pj-actions' }, [
+        p.notes ? el('button', {
+          type: 'button', class: 'btn btn-sm btn-ghost', 'aria-expanded': notesOpen ? 'true' : 'false',
+          text: notesOpen ? 'Hide notes' : 'Notes',
+          onClick: () => { if (notesOpen) PJ.notesOpen.delete(p.id); else PJ.notesOpen.add(p.id); pjRefresh(); },
+        }) : null,
+        el('button', { type: 'button', class: 'btn btn-sm btn-ghost', text: 'Edit', onClick: () => openProjectForm(ctx, { id: p.id }) }),
+        el('button', { type: 'button', class: 'btn btn-sm', text: '✓ Done', title: 'Mark the whole project done', onClick: () => pjMarkDone(ctx, p) }),
+      ]),
+    ]),
+    notesOpen && p.notes ? el('div', { class: 'pj-notes', text: p.notes }) : null,
+  ]);
+}
+
+function pjListView(ctx, D) {
+  if (!D.all.length) return pjEmpty('No projects yet', 'Add your first one with + Project.');
+  const list = D.open.filter(pjInArea);
+  if (!list.length) {
+    return pjEmpty(PJ.area === 'all' ? 'Nothing open right now' : 'Nothing open in ' + projectAreaById(PJ.area).label,
+      'Add a project, or look under Done for finished work.');
+  }
+  return el('div', { class: 'pj-areas' }, PROJECT_AREAS.map(a => {
+    const ps = list.filter(p => pjAreaOf(p) === a.id).sort(pjCmpProjects);
+    if (!ps.length) return null;
+    return el('section', { class: 'pj-area-sec' }, [
+      el('div', { class: 'pj-area-head' }, [pjDot(a.id), el('span', { text: a.label }), el('span', { class: 'count', text: String(ps.length) })]),
+      el('div', { class: 'pj-grid' }, ps.map(p => pjCard(ctx, p, D.tasksBy))),
+    ]);
+  }));
+}
+
+function pjDeadlineRow(p, today) {
+  return el('li', { class: 'pj-task pj-deadline' }, [
+    el('span', { class: 'pj-flag', 'aria-hidden': 'true', text: '⚑' }),
+    el('div', { class: 'pj-task-body' }, [
+      el('a', { class: 'pj-task-text', href: '#/projects/' + p.id, text: 'Deadline: ' + (p.name || 'Untitled project') }),
+      el('div', { class: 'pj-meta' }, [pjAreaTag(p.area), pjProjectDue(p.dueDate, today)]),
+    ]),
+  ]);
+}
+
+function pjPunchView(ctx, D) {
+  const today = todayStr();
+  if (!D.all.length) return pjEmpty('No projects yet', 'Add your first one with + Project, then give it tasks.');
+  const items = D.items.filter(it => pjInArea(it.p));
+  if (!items.length) {
+    return pjEmpty(PJ.area === 'all' ? 'The punch list is clear' : 'Nothing on the punch list for ' + projectAreaById(PJ.area).label,
+      'Open tasks and project deadlines show up here, sorted by when they are due.');
+  }
+  const groups = { overdue: [], today: [], week: [], later: [], none: [] };
+  for (const it of items) groups[dueBucket(it.due, today)].push(it);
+  const order = [['overdue', 'Late'], ['today', 'Today'], ['week', 'Next 7 days'], ['later', 'Later'], ['none', 'No date']];
+  return el('div', { class: 'pj-punch' }, order.map(([key, title]) => {
+    const g = groups[key];
+    if (!g.length) return null;
+    g.sort(pjCmpItems);
+    return el('section', { class: 'section' }, [
+      el('div', { class: 'section-head' + (key === 'overdue' ? ' pj-late' : '') }, [
+        el('h2', { text: title }), el('span', { class: 'count', text: String(g.length) }),
+      ]),
+      el('ul', { class: 'pj-plist' }, g.map(it => it.kind === 'deadline'
+        ? pjDeadlineRow(it.p, today)
+        : pjTaskRow(ctx, it.t, { project: it.p, showAccount: true }))),
+    ]);
+  }));
+}
+
+function pjDoneView(ctx, D) {
+  const ps = D.done.filter(pjInArea)
+    .sort((a, b) => String(b.doneAt || '').localeCompare(String(a.doneAt || '')));
+  const cutoff = Date.now() - 14 * 86400000;
+  const recent = [];
+  for (const p of D.all) {
+    if (!pjInArea(p)) continue;
+    for (const t of (D.tasksBy.get(p.id) || [])) {
+      if (!t.done) continue;
+      const ts = Date.parse(t.doneAt || '');
+      if (!isNaN(ts) && ts >= cutoff) recent.push({ t, p, ts });
+    }
+  }
+  recent.sort((a, b) => b.ts - a.ts);
+  if (!ps.length && !recent.length) {
+    return pjEmpty('Nothing finished yet', 'Projects you mark done land here, and tasks you check off stay here for two weeks.');
+  }
+  return el('div', { class: 'pj-punch' }, [
+    ps.length ? el('section', { class: 'section' }, [
+      el('div', { class: 'section-head' }, [el('h2', { text: 'Finished projects' }), el('span', { class: 'count', text: String(ps.length) })]),
+      ps.map(p => {
+        const n = (D.tasksBy.get(p.id) || []).length;
+        const day = pjLocalDay(p.doneAt);
+        return el('div', { class: 'row pj-done-row', id: 'project-' + p.id }, [
+          el('div', { class: 'grow' }, [
+            el('strong', { text: p.name || 'Untitled project' }),
+            el('div', { class: 'pj-meta' }, [
+              pjAreaTag(p.area),
+              day ? el('span', { text: 'Done ' + pjShortDate(day) }) : null,
+              n ? el('span', { text: n + (n === 1 ? ' task' : ' tasks') }) : null,
+            ]),
+          ]),
+          el('button', { type: 'button', class: 'btn btn-sm', text: 'Reopen', onClick: () => pjReopen(ctx, p) }),
+          el('button', { type: 'button', class: 'btn btn-sm btn-ghost', text: 'Edit', onClick: () => openProjectForm(ctx, { id: p.id }) }),
+        ]);
+      }),
+    ]) : null,
+    recent.length ? el('section', { class: 'section' }, [
+      el('div', { class: 'section-head' }, [el('h2', { text: 'Checked off in the last 14 days' }), el('span', { class: 'count', text: String(recent.length) })]),
+      el('ul', { class: 'pj-plist' }, recent.map(r => pjTaskRow(ctx, r.t, { project: r.p }))),
+    ]) : null,
+  ]);
+}
+
+function pjChips(D, view) {
+  const base = view === 'punch' ? D.items.filter(it => it.kind === 'task').map(it => it.p)
+    : view === 'done' ? D.done : D.open;
+  const tally = {};
+  for (const p of base) { const a = pjAreaOf(p); tally[a] = (tally[a] || 0) + 1; }
+  const chip = (id, label, n) => el('button', {
+    type: 'button', class: 'filter-chip pj-chip' + (PJ.area === id ? ' active' : ''), 'aria-pressed': PJ.area === id ? 'true' : 'false',
+    onClick: () => {
+      PJ.area = id;
+      try { localStorage.setItem(PJ_AREA_KEY, id); } catch (_) { /* storage off */ }
+      pjRefresh();
+    },
+  }, [id === 'all' ? null : pjDot(id), el('span', { text: label }), el('span', { class: 'pj-n', text: String(n) })]);
+  return el('div', { class: 'filter-bar pj-chips' }, [
+    chip('all', 'All', base.length),
+    PROJECT_AREAS.map(a => chip(a.id, a.label, tally[a.id] || 0)),
+  ]);
+}
+
+function renderProjects(root, ctx, param) {
+  PJ.ctx = ctx;
+  root.append(el('div', { class: 'pj-top' }, [
+    el('h1', { text: 'Projects' }),
+    el('button', { type: 'button', class: 'btn', text: '+ Task', onClick: () => openTaskForm(ctx, {}) }),
+    el('button', { type: 'button', class: 'btn btn-accent', text: '+ Project', onClick: () => openProjectForm(ctx, {}) }),
+  ]));
+  if (!pjReady(ctx)) { root.append(pjNotReady(ctx)); return; }
+
+  const D = pjDerive(ctx);
+  // #/projects/<id> opens the Projects list on that card, once per visit.
+  let view = param === 'list' || param === 'done' ? param : 'punch';
+  const target = param && !['punch', 'list', 'done'].includes(param) ? D.byId.get(param) : null;
+  if (target) view = pjIsOpen(target) ? 'list' : 'done';
+  const fresh = location.hash !== PJ.seenHash;
+  PJ.seenHash = location.hash;
+  if (target && fresh && PJ.area !== 'all' && pjAreaOf(target) !== PJ.area) PJ.area = 'all';
+
+  const today = todayStr();
+  let late = 0, week = 0, tasks = 0;
+  for (const it of D.items) {
+    const b = dueBucket(it.due, today);
+    if (b === 'overdue') late++;
+    else if (b === 'today' || b === 'week') week++;
+    if (it.kind === 'task') tasks++;
+  }
+  const metric = (label, n, go, hot) => el('button', {
+    type: 'button', class: 'pj-metric', onClick: () => ctx.route('projects', go),
+  }, [el('div', { class: 'metric-label', text: label }), el('div', { class: 'metric-value' + (hot ? ' pj-hot' : ''), text: String(n) })]);
+
+  root.append(
+    el('div', { class: 'metrics pj-metrics' }, [
+      metric('Late', late, null, late > 0),
+      metric('Due in 7 days', week, null, false),
+      metric('Open tasks', tasks, null, false),
+      metric('Open projects', D.open.length, 'list', false),
+    ]),
+    el('div', { class: 'toggle-row pj-tabs', role: 'tablist' }, PJ_VIEWS.map(([id, label]) => el('button', {
+      type: 'button', role: 'tab', class: 'toggle-btn' + (view === id ? ' active' : ''), 'aria-selected': view === id ? 'true' : 'false',
+      text: label, onClick: () => ctx.route('projects', id === 'punch' ? null : id),
+    }))),
+    pjChips(D, view),
+    view === 'list' ? pjListView(ctx, D) : view === 'done' ? pjDoneView(ctx, D) : pjPunchView(ctx, D),
+  );
+
+  if (target && fresh) {
+    requestAnimationFrame(() => {
+      const card = document.getElementById('project-' + target.id);
+      if (!card) return;
+      card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+    });
+  }
+}
+
+/* ── Today and company-page hooks ───────────────────────────────────────── */
+/* Today: your tasks and project deadlines due within a week. Hidden for anyone
+   with no projects, so teammates' Today page is unchanged. */
+function pjTodaySection(ctx) {
+  PJ.ctx = ctx;
+  if (!pjReady(ctx)) return null;
+  const D = pjDerive(ctx);
+  if (!D.all.length) return null;
+  const today = todayStr();
+  const rows = D.items
+    .filter(it => ['overdue', 'today', 'week'].includes(dueBucket(it.due, today)))
+    .sort(pjCmpItems);
+  return el('section', { class: 'section pj-today' }, [
+    el('div', { class: 'section-head' }, [
+      el('h2', { text: 'Your tasks' }),
+      el('span', { class: 'count', text: String(rows.length) }),
+      el('a', { class: 'pj-more', href: '#/projects', text: 'All tasks →' }),
+    ]),
+    rows.length
+      ? el('ul', { class: 'pj-plist' }, rows.map(it => it.kind === 'deadline'
+        ? pjDeadlineRow(it.p, today)
+        : pjTaskRow(ctx, it.t, { project: it.p, showAccount: true })))
+      : el('div', { class: 'empty', text: 'Nothing due in the next week.' }),
+  ]);
+}
+
+/* Company page: your open projects for this company, with their open tasks. */
+function projectBlock(ctx, account) {
+  PJ.ctx = ctx;
+  if (!pjReady(ctx)) return null;
+  const mine = ctx.store.list('projects');
+  if (!mine.length) return null;
+  const ps = mine.filter(p => p.accountId === account.id && pjIsOpen(p)).sort(pjCmpProjects);
+  const tasks = ctx.store.list('tasks');
+  const today = todayStr();
+  return el('section', { class: 'section' }, [
+    el('div', { class: 'section-head' }, [
+      el('h2', { text: 'Your projects' }),
+      el('span', { class: 'count', text: String(ps.length) }),
+      el('button', {
+        type: 'button', class: 'btn btn-sm', text: '+ Project', style: 'margin-left:auto',
+        onClick: () => openProjectForm(ctx, { accountId: account.id }),
+      }),
+    ]),
+    ps.length ? ps.map(p => {
+      const open = tasks.filter(t => t.projectId === p.id && !t.done).sort(pjCmpTasks);
+      return el('div', { class: 'card pj-acct-proj' }, [
+        el('div', { class: 'pj-card-top' }, [
+          el('a', { class: 'pj-acct-name', href: '#/projects/' + p.id, text: p.name || 'Untitled project' }),
+          pjStatusChip(p),
+          pjIsDate(p.dueDate) ? pjProjectDue(p.dueDate, today) : null,
+        ]),
+        p.nextStep ? el('div', { class: 'muted', text: 'Next: ' + p.nextStep }) : null,
+        open.length
+          ? el('ul', { class: 'pj-tasks' }, open.map(t => pjTaskRow(ctx, t)))
+          : el('div', { class: 'muted', text: 'No open tasks.' }),
+      ]);
+    }) : el('div', { class: 'empty', text: 'No open projects for this company. Only you can see this section.' }),
+  ]);
+}
+
+/* ── forms (overlays) ───────────────────────────────────────────────────── */
+let pjFormKeys = null;
+function closeProjectOverlay() {
+  if (pjFormKeys) { window.removeEventListener('keydown', pjFormKeys); pjFormKeys = null; }
+  clear(document.getElementById('overlay-root'));
+}
+registerOverlayCloser(closeProjectOverlay);
+
+function pjMountModal(title, body, onSave) {
+  closeAllOverlays();
+  const root = document.getElementById('overlay-root');
+  const modal = el('div', { class: 'modal pj-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, [
+    el('div', { class: 'section-head' }, [
+      el('h2', { text: title }),
+      el('button', { type: 'button', class: 'btn btn-ghost', text: 'Close', style: 'margin-left:auto', onClick: closeProjectOverlay }),
+    ]),
+    body,
+  ]);
+  root.append(el('div', { class: 'scrim', onClick: closeProjectOverlay }), modal);
+  pjFormKeys = e => {
+    if (e.key === 'Escape') closeProjectOverlay();
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) onSave();
+  };
+  window.addEventListener('keydown', pjFormKeys);
+  return modal;
+}
+
+function openProjectForm(ctx, { id = null, accountId = null } = {}) {
+  if (!pjReady(ctx)) { ctx.route('projects'); return; }
+  const p = id ? ctx.store.get('projects', id) : null;
+  if (id && !p) return;
+  const name = el('input', { type: 'text', placeholder: 'What is the project?', maxlength: '160' });
+  name.value = p ? p.name || '' : '';
+  const area = el('select', {}, PROJECT_AREAS.map(a => el('option', { value: a.id, text: a.label })));
+  area.value = p ? pjAreaOf(p) : (PJ.area !== 'all' ? PJ.area : 'stepoai');
+  const status = el('select', {}, PROJECT_STATUSES.map(s => el('option', { value: s.id, text: s.label })));
+  status.value = p ? pjStatus(p) : 'active';
+  const due = el('input', { type: 'date' });
+  due.value = p && pjIsDate(p.dueDate) ? p.dueDate : '';
+  const prio = el('input', { type: 'checkbox' });
+  prio.checked = p ? p.priority === 'high' : false;
+  const accounts = ctx.store.list('accounts').slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const acct = el('select', {}, [
+    el('option', { value: '', text: '— no company —' }),
+    accounts.map(a => el('option', { value: a.id, text: a.name || 'Untitled' })),
+  ]);
+  acct.value = p ? (p.accountId || '') : (accountId || '');
+  if (p && p.accountId && acct.value !== p.accountId) acct.value = '';
+  const who = el('input', { type: 'text', placeholder: 'People or company' });
+  who.value = p ? p.who || '' : '';
+  const next = el('input', { type: 'text', placeholder: 'The very next thing that has to happen' });
+  next.value = p ? p.nextStep || '' : '';
+  const notes = el('textarea', { rows: '3' });
+  notes.value = p ? p.notes || '' : '';
+  const existing = p && Array.isArray(p.links) ? p.links : [];
+  const linkRows = Array.from({ length: Math.max(3, existing.length + 1) }, (_, i) => {
+    const label = el('input', { type: 'text', placeholder: 'Label', 'aria-label': 'Link ' + (i + 1) + ' label' });
+    label.value = existing[i] ? existing[i].label || '' : '';
+    const url = el('input', { type: 'url', placeholder: 'https://', 'aria-label': 'Link ' + (i + 1) + ' web address' });
+    url.value = existing[i] ? existing[i].url || '' : '';
+    return { label, url };
+  });
+  const err = el('div', { class: 'pj-form-err', role: 'alert' });
+
+  function save() {
+    const n = name.value.trim();
+    if (!n) { err.textContent = 'Give the project a name.'; name.focus(); return; }
+    const links = [];
+    for (const r of linkRows) {
+      const raw = r.url.value.trim();
+      if (!raw) continue;
+      const url = pjNormalizeUrl(raw);
+      if (!url) { err.textContent = 'Each link needs a full web address, like https://stepo.ai'; r.url.focus(); return; }
+      links.push({ label: r.label.value.trim() || pjHost(url), url });
+    }
+    const data = {
+      name: n, area: area.value, status: status.value, priority: prio.checked ? 'high' : 'normal',
+      dueDate: pjIsDate(due.value) ? due.value : null, accountId: acct.value || null,
+      who: who.value.trim(), nextStep: next.value.trim(), notes: notes.value.trim(), links,
+    };
+    closeProjectOverlay();
+    if (p) {
+      if (data.status === 'done' && pjStatus(p) !== 'done') data.doneAt = new Date().toISOString();
+      if (data.status !== 'done' && pjStatus(p) === 'done') data.doneAt = null;
+      ctx.store.update('projects', p.id, data);
+    } else {
+      data.doneAt = data.status === 'done' ? new Date().toISOString() : null;
+      const rec = ctx.store.add('projects', data);
+      ctx.route('projects', rec.id);
+    }
+  }
+
+  let armed = false;
+  const del = p ? el('button', { type: 'button', class: 'btn btn-ghost btn-danger pj-del', text: 'Delete project' }) : null;
+  if (del) {
+    del.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        del.textContent = 'Tap again to delete it and its tasks';
+        del.classList.add('armed');
+        setTimeout(() => { armed = false; del.textContent = 'Delete project'; del.classList.remove('armed'); }, 4000);
+        return;
+      }
+      closeProjectOverlay();
+      for (const t of ctx.store.list('tasks').filter(t => t.projectId === p.id)) ctx.store.remove('tasks', t.id);
+      ctx.store.remove('projects', p.id);
+    });
+  }
+
+  const form = el('form', { class: 'pj-form' }, [
+    el('label', { text: 'Project name' }), name,
+    el('div', { class: 'field-row' }, [
+      el('div', {}, [el('label', { text: 'Area' }), area]),
+      el('div', {}, [el('label', { text: 'Status' }), status]),
+    ]),
+    el('div', { class: 'field-row' }, [
+      el('div', {}, [el('label', { text: 'Due date' }), due]),
+      el('div', { class: 'pj-prio-field' }, [el('label', { class: 'inline-check' }, [prio, 'High priority'])]),
+    ]),
+    el('label', { text: 'Company in the CRM (optional)' }), acct,
+    el('label', { text: "Who's involved" }), who,
+    el('label', { text: 'Next step' }), next,
+    el('label', { text: 'Notes' }), notes,
+    el('label', { text: 'Links' }),
+    linkRows.map(r => el('div', { class: 'pj-link-row' }, [r.label, r.url])),
+    err,
+    el('div', { class: 'actions' }, [
+      del,
+      el('span', { class: 'grow' }),
+      el('button', { type: 'button', class: 'btn btn-ghost', text: 'Cancel', onClick: closeProjectOverlay }),
+      el('button', { type: 'submit', class: 'btn btn-accent', text: p ? 'Save' : 'Add project' }),
+    ]),
+  ]);
+  form.addEventListener('submit', e => { e.preventDefault(); save(); });
+  pjMountModal(p ? 'Edit project' : 'New project', form, save);
+  if (!isPhoneLayout()) name.focus();
+}
+
+function openTaskForm(ctx, { projectId = null } = {}) {
+  if (!pjReady(ctx)) { ctx.route('projects'); return; }
+  const open = ctx.store.list('projects').filter(pjIsOpen)
+    .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  if (!open.length) { openProjectForm(ctx, {}); return; }
+  const text = el('input', { type: 'text', placeholder: 'What needs doing?' });
+  const proj = el('select', {}, PROJECT_AREAS.map(a => {
+    const ps = open.filter(p => pjAreaOf(p) === a.id);
+    return ps.length ? el('optgroup', { label: a.label }, ps.map(p => el('option', { value: p.id, text: p.name || 'Untitled project' }))) : null;
+  }));
+  const pick = projectId && open.some(p => p.id === projectId) ? projectId
+    : PJ.lastProject && open.some(p => p.id === PJ.lastProject) ? PJ.lastProject : null;
+  if (pick) proj.value = pick;
+  const due = el('input', { type: 'date' });
+  const err = el('div', { class: 'pj-form-err', role: 'alert' });
+  function save() {
+    const v = text.value.trim();
+    if (!v) { err.textContent = 'Type the task first.'; text.focus(); return; }
+    PJ.lastProject = proj.value;
+    closeProjectOverlay();
+    ctx.store.add('tasks', { projectId: proj.value, text: v, dueDate: pjIsDate(due.value) ? due.value : null, sortOrder: Date.now() });
+    const p = ctx.store.get('projects', proj.value);
+    pjToast('Task added to ' + (p ? p.name : 'the project'), null);
+  }
+  const form = el('form', { class: 'pj-form' }, [
+    el('label', { text: 'Task' }), text,
+    el('label', { text: 'Project' }), proj,
+    el('label', { text: 'Due date (optional)' }), due,
+    err,
+    el('div', { class: 'actions' }, [
+      el('span', { class: 'grow' }),
+      el('button', { type: 'button', class: 'btn btn-ghost', text: 'Cancel', onClick: closeProjectOverlay }),
+      el('button', { type: 'submit', class: 'btn btn-accent', text: 'Add task' }),
+    ]),
+  ]);
+  form.addEventListener('submit', e => { e.preventDefault(); save(); });
+  pjMountModal('New task', form, save);
+  text.focus();
+}
+
+function mountProjects(ctx) {
+  PJ.ctx = ctx;
+  window.addEventListener('crm:new-task', e => openTaskForm(ctx, e.detail || {}));
+  window.addEventListener('crm:new-project', e => openProjectForm(ctx, e.detail || {}));
+  // Leaving the tab means the next visit to #/projects/<id> scrolls to it again.
+  window.addEventListener('hashchange', () => {
+    if (!location.hash.startsWith('#/projects')) PJ.seenHash = null;
+  });
+}
+
+
 /* ===== js/shell.js ===== */
 /* App shell: desktop sidebar, phone app bar + bottom tab bar, and the
    generic bottom "action sheet" used by the + and More tabs. Pure layout and
    routing; data views render into #view-root as before. */
 
-const SIDE_MAIN = [['today', 'Today'], ['pipeline', 'Pipeline'], ['forecast', 'Forecast'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['accounts', 'Accounts'], ['contacts', 'Contacts']];
+const SIDE_MAIN = [['today', 'Today'], ['projects', 'Projects'], ['pipeline', 'Pipeline'], ['forecast', 'Forecast'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['accounts', 'Accounts'], ['contacts', 'Contacts']];
 const SIDE_MORE = [['learnings', 'Learnings'], ['playbook', 'Playbook'], ['shawmut', 'Shawmut']];
 // Routes reachable from the phone "More" tab (everything not on the tab bar).
-const MORE_ROUTES = [['forecast', 'Forecast'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['contacts', 'Contacts'], ['learnings', 'Learnings'], ['playbook', 'Playbook'], ['shawmut', 'Shawmut'], ['dashboard', 'Overview'], ['settings', 'Settings']];
+const MORE_ROUTES = [['projects', 'Projects'], ['forecast', 'Forecast'], ['pilot', 'Pilots'], ['customers', 'Customers'], ['contacts', 'Contacts'], ['learnings', 'Learnings'], ['playbook', 'Playbook'], ['shawmut', 'Shawmut'], ['dashboard', 'Overview'], ['settings', 'Settings']];
 const ROUTE_ICON = { dashboard: 'overview' };
 
 let actionSheetKeys = null;
@@ -4724,6 +5801,7 @@ function mountShell(ctx, { onSignOut }) {
   plus.addEventListener('click', () => openActionSheet({
     title: 'Add', items: [
       { label: 'Log a call or note', icon: 'note', onClick: () => window.dispatchEvent(new CustomEvent('crm:quick-add', { detail: {} })) },
+      { label: 'New task', icon: 'task', onClick: () => window.dispatchEvent(new CustomEvent('crm:new-task', { detail: {} })) },
       { label: 'Brain dump', icon: 'brain', onClick: () => window.dispatchEvent(new Event('crm:braindump')) },
     ],
   }));
@@ -4757,6 +5835,7 @@ function setNavCount(route, n) {
 const ROUTES = {
   dashboard: renderDashboard,
   today: renderToday,
+  projects: renderProjects,
   pipeline: renderPipeline,
   forecast: renderForecast,
   pilot: renderPilot,
@@ -4773,7 +5852,7 @@ const ROUTES = {
 function boot() {
   applyTheme(); // stamp the saved light/dark choice before anything renders
   const store = createRemoteStore();
-  const ctx = { store, route, refreshAiCost: updateAiCost };
+  const ctx = { store, route, refreshAiCost: updateAiCost, refresh: () => render() };
   const viewRoot = document.getElementById('view-root');
 
   // Top-bar AI cost meter: this month's estimated Claude spend for the CRM.
@@ -4801,14 +5880,18 @@ function boot() {
   function render() {
     if (!currentUid) return; // signed out: the sign-in overlay is showing
     const { name, param } = parseHash();
+    const focusMemo = pjCaptureFocus(viewRoot); // a half-typed task keeps focus across re-renders
     clear(viewRoot);
     viewRoot.dataset.route = name;
     ROUTES[name](viewRoot, ctx, param);
+    pjRestoreFocus(viewRoot, focusMemo);
     paintNav(name);
     const today = todayStr();
+    const tasksDue = pjDueCount(ctx);
     setNavCount('today', ctx.store.list('deals').filter(d =>
       (d.track || 'pipeline') !== 'backburner' && d.nextAction &&
-      ['overdue', 'today'].includes(dueBucket(d.nextAction.dueDate, today))).length);
+      ['overdue', 'today'].includes(dueBucket(d.nextAction.dueDate, today))).length + tasksDue);
+    setNavCount('projects', tasksDue);
   }
 
   function route(name, param) {
@@ -4842,7 +5925,7 @@ function boot() {
     if (session.user.id === currentUid) return;
     currentUid = session.user.id;
     await store.load();
-    if (!mounted) { mountShell(ctx, { onSignOut: doSignOut }); mountQuickAdd(ctx); mountSearch(ctx); mountBrainDump(ctx); mounted = true; }
+    if (!mounted) { mountShell(ctx, { onSignOut: doSignOut }); mountQuickAdd(ctx); mountSearch(ctx); mountBrainDump(ctx); mountProjects(ctx); mounted = true; }
     render();
     updateAiCost();
   }
